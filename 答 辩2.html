@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta id="viewport" name="viewport" content="width=1280, initial-scale=0.3">
+    <script>
+        function adjustViewport() {
+            var width = window.screen.width;
+            // 如果是手机端（屏幕宽度小于 1280px），自动计算出最佳缩放比例
+            if (width < 1280) {
+                var scale = width / 1280;
+                document.getElementById('viewport').setAttribute('content', 'width=1280, initial-scale=' + scale + ', minimum-scale=' + scale + ', maximum-scale=' + scale + ', user-scalable=no');
+            } else {
+                document.getElementById('viewport').setAttribute('content', 'width=device-width, initial-scale=1.0');
+            }
+        }
+        // 初始化并监听屏幕旋转或尺寸变化
+        adjustViewport();
+        window.addEventListener('resize', adjustViewport);
+        window.addEventListener('orientationchange', adjustViewport);
+    </script>
+    <title>Milk & Ribbon - Master Thesis Defense | 장한월</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #FDF9FA;
+            --brand-pink: #E8B4B8;
+            --brand-dark-pink: #D48C95;
+            --text-main: #4A3A3B;
+            --text-sub: #8B7A7C;
+            --white: #FFFFFF;
+            --border-color: #F0D9DC;
+            --font-kr: 'Noto Serif KR', serif;
+            --font-cn: 'Noto Sans SC', sans-serif;
+            --font-en: 'Playfair Display', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            padding: 0;
+            font-family: var(--font-kr);
+            color: var(--text-main);
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(232, 180, 184, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(232, 180, 184, 0.05) 0%, transparent 20%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            padding: 50px 70px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-10deg);
+            font-family: var(--font-en);
+            font-size: 180px;
+            color: rgba(232, 180, 184, 0.07);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+
+        h1, h2, h3 { font-family: var(--font-kr); color: var(--text-main); font-weight: 600; line-height: 1.3; }
+        .header { border-bottom: 2px solid var(--brand-pink); padding-bottom: 15px; margin-bottom: 25px; }
+        .header h2 { font-size: 28px; letter-spacing: -0.5px; }
+        .header .cn-title { font-family: var(--font-kr); font-size: 14px; color: var(--brand-dark-pink); margin-top: 5px; font-weight: 400; }
+        p, li { font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
+        .cn-text { font-family: var(--font-kr); font-size: 12px; color: var(--text-sub); }
+        .kr-text { font-family: var(--font-kr); font-size: 14px; color: var(--text-main); font-weight: 400; }
+
+        .row { display: flex; gap: 25px; width: 100%; flex: 1; }
+        .col { flex: 1; display: flex; flex-direction: column; }
+        .col-25 { flex: 0 0 25%; }
+        .col-30 { flex: 0 0 30%; }
+        .col-35 { flex: 0 0 35%; }
+        .col-40 { flex: 0 0 40%; }
+        .col-50 { flex: 0 0 50%; }
+        .col-60 { flex: 0 0 60%; }
+        .col-65 { flex: 0 0 65%; }
+        .col-70 { flex: 0 0 70%; }
+        .center-all { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100%; }
+
+        .img-placeholder { background-color: #FFF0F2; border: 2px dashed var(--brand-pink); border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--brand-dark-pink); font-family: var(--font-kr); text-align: center; padding: 20px; width: 100%; height: 100%; min-height: 120px; font-size: 12px; }
+        .img-placeholder i { font-size: 32px; margin-bottom: 10px; }
+        .data-box { background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(232, 180, 184, 0.1); margin-bottom: 15px; }
+        .data-box h3 { font-size: 18px; color: var(--brand-dark-pink); margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;}
+        table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); text-align: center; font-size: 13px; }
+        th { background-color: #FFF5F7; font-family: var(--font-kr); font-weight: 600; color: var(--text-main); }
+        .tag { display: inline-block; padding: 3px 10px; background: var(--brand-pink); color: var(--white); border-radius: 20px; font-size: 11px; font-weight: 600; margin-bottom: 6px;}
+        .tag-dark { background: var(--brand-dark-pink); }
+        .page-num { position: absolute; bottom: 25px; right: 50px; font-family: var(--font-en); font-size: 16px; color: var(--brand-dark-pink); }
+
+        .purpose-circle { width: 200px; height: 200px; border: 2px dashed var(--brand-pink); border-radius: 50%; background: white; z-index: 2; box-shadow: 0 10px 20px rgba(232,180,184,0.2); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 15px; }
+        .phase-column { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; z-index: 2; }
+        .phase-header { background: var(--brand-pink); color: white; padding: 8px; border-radius: 8px; width: 100%; text-align: center; font-family: var(--font-kr); font-weight: 700; font-size: 13px; }
+        .phase-header span { display: block; font-size: 9px; font-family: var(--font-kr); font-weight: 300; margin-top: 2px; }
+        .content-card { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; width: 100%; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+        .step-item { display: flex; gap: 5px; align-items: flex-start; text-align: left; font-size: 11px;}
+
+        .p6-tag-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .p6-tag-item { display: flex; align-items: center; gap: 12px; }
+        .p6-capsule { padding: 5px 14px; border-radius: 20px; color: white; font-family: var(--font-kr); font-weight: 600; font-size: 12px; min-width: 95px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .p6-desc { font-family: var(--font-kr); font-size: 14px; color: var(--text-main); }
+        .cap-color { background-color: #F8BBD0; }
+        .cap-mate  { background-color: #D1C4E9; }
+        .cap-symb  { background-color: #FFCDD2; }
+        .cap-shap  { background-color: #F48FB1; }
+        .cap-mood  { background-color: #EFEBE9; color: #8D6E63; }
+
+        .moodboard-area { width: 100%; height: 100%; min-height: 380px; border: 1px solid var(--border-color); border-radius: 15px; background-color: #fff; overflow: hidden; position: relative; box-shadow: 0 10px 30px rgba(232,180,184,0.1); }
+
+        .stat-box { background: linear-gradient(135deg, #FFF5F7 0%, #FFE8EB 100%); padding: 15px; border-radius: 10px; text-align: center; border: 1px solid var(--border-color); }
+        .stat-num { color: var(--brand-dark-pink); font-size: 26px; font-weight: bold; font-family: var(--font-en); }
+        .stat-label { color: var(--text-sub); font-size: 10px; margin-top: 4px; }
+
+        .principle-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dotted var(--border-color); }
+        .principle-num { background: var(--brand-pink); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; flex-shrink: 0; font-size: 13px; }
+
+        .color-chip { width: 60px; height: 60px; border-radius: 50%; display: inline-block; margin: 5px; border: 2px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        .quadrant-container { position: relative; width: 100%; height: 100%; min-height: 420px; background: white; border-radius: 12px; padding: 30px; }
+        .quadrant-axis-h { position: absolute; top: 50%; left: 5%; right: 5%; height: 2px; background: var(--brand-pink); }
+        .quadrant-axis-v { position: absolute; left: 50%; top: 5%; bottom: 5%; width: 2px; background: var(--brand-pink); }
+        .quadrant-label { position: absolute; font-family: var(--font-kr); font-weight: 700; font-size: 13px; color: var(--brand-dark-pink); }
+
+        .brand-dot { position: absolute; background: white; border: 2px solid var(--brand-pink); border-radius: 50%; padding: 4px 10px; font-family: var(--font-kr); font-size: 11px; font-weight: 600; box-shadow: 0 4px 10px rgba(232,180,184,0.3); }
+        .brand-dot.ours { background: var(--brand-dark-pink); color: white; border-color: var(--brand-dark-pink); transform: scale(1.2); }
+
+        .check-good { color: #4CAF50; font-weight: bold; }
+        .check-warn { color: #FF9800; font-weight: bold; }
+        
+        .footnote { font-size: 10px; color: var(--text-sub); font-family: var(--font-kr); margin-top: 8px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="slide">
+        <div class="watermark" style="-webkit-print-color-adjust: exact; print-color-adjust: exact;">Milk & Ribbon</div>
+        
+        <div class="slide-content center-all" style="justify-content: center; align-items: center; text-align: center; height: 100%;">
+            <div style="margin-bottom: 25px; color: var(--brand-pink); font-size: 55px; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+                <i class="fa-solid fa-ribbon"></i>
+            </div>
+            
+            <h1 style="font-family: var(--font-kr); font-size: 42px; line-height: 1.4; margin-bottom: 18px; letter-spacing: -1px; color: var(--text-main);">
+                발레코어(Balletcore) 미학 기반<br>Z세대 여성 타깃 브랜드 아이덴티티 및 패키지 디자인 연구
+            </h1>
+            
+            <h2 style="font-family: var(--font-en); font-style: italic; font-size: 22px; color: var(--brand-dark-pink); margin-bottom: 75px; font-weight: 500; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+                Brand Design Proposal for "Milk & Ribbon"
+            </h2>
+            
+            <div class="row" style="flex: none; width: 85%; margin-top: auto;">
+                <div style="width: 100%; display: flex; justify-content: space-between; border-top: 1px solid var(--brand-pink); padding-top: 25px; font-family: var(--font-kr); font-size: 16px;">
+                    <div style="text-align: left; line-height: 1.8;">
+                        <p><strong>발표자:</strong> 장한월</p>
+                        <p><strong>학번:</strong> 2024187448</p>
+                    </div>
+                    <div style="text-align: right; line-height: 1.8;">
+                        <p><strong>지도교수:</strong> 정의태 교수님</p>
+                        <p><strong>소속:</strong> 한양대학교 대학원 시각디자인전공</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num" style="-webkit-print-color-adjust: exact; print-color-adjust: exact;">01</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>목차 <span style="font-family: var(--font-en); color: var(--brand-pink); margin-left: 10px;">Contents</span></h2>
+                <div class="cn-title">연구 내용 목차</div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 25px; padding: 30px 0;">
+                <div class="data-box" style="border-top: 4px solid var(--brand-pink); text-align: center;">
+                    <i class="fa-solid fa-book-open" style="color:var(--brand-pink); font-size:24px; margin-bottom:12px;"></i>
+                    <h3 style="border:none; margin:0; padding:0; font-size:20px;">01. 서론</h3>
+                    <p class="sub-desc-text" style="margin-top:8px;">연구 배경, 필요성 및 구체적 목적 정의</p>
+                </div>
+                <div class="data-box" style="border-top: 4px solid var(--brand-pink); text-align: center;">
+                    <i class="fa-solid fa-lightbulb" style="color:var(--brand-pink); font-size:24px; margin-bottom:12px;"></i>
+                    <h3 style="border:none; margin:0; padding:0; font-size:20px;">02. 이론적 배경</h3>
+                    <p class="sub-desc-text" style="margin-top:8px;">미학 및 소비자 행동 이론적 고찰</p>
+                </div>
+                <div class="data-box" style="border-top: 4px solid var(--brand-pink); text-align: center;">
+                    <i class="fa-solid fa-magnifying-glass-chart" style="color:var(--brand-pink); font-size:24px; margin-bottom:12px;"></i>
+                    <h3 style="border:none; margin:0; padding:0; font-size:20px;">03. 사례 분석</h3>
+                    <p class="sub-desc-text" style="margin-top:8px;">글로벌 6대 브랜드 시각적 횡적 비교</p>
+                </div>
+                <div class="data-box" style="border-top: 4px solid var(--brand-dark-pink); text-align: center; background: linear-gradient(135deg, #FFF 0%, #FFF5F7 100%);">
+                    <i class="fa-solid fa-palette" style="color:var(--brand-dark-pink); font-size:24px; margin-bottom:12px;"></i>
+                    <h3 style="border:none; margin:0; padding:0; font-size:20px; color: var(--brand-dark-pink);">04. 디자인 전개</h3>
+                    <p class="sub-desc-text" style="margin-top:8px;">Milk & Ribbon 브랜드 실무 구현</p>
+                </div>
+                <div class="data-box" style="border-top: 4px solid var(--brand-pink); text-align: center;">
+                    <i class="fa-solid fa-clipboard-check" style="color:var(--brand-pink); font-size:24px; margin-bottom:12px;"></i>
+                    <h3 style="border:none; margin:0; padding:0; font-size:20px;">05. 결과 및 논의</h3>
+                    <p class="sub-desc-text" style="margin-top:8px;">디자인 성과 자체 평가 및 적합성 검증</p>
+                </div>
+                <div class="data-box" style="border-top: 4px solid var(--brand-pink); text-align: center;">
+                    <i class="fa-solid fa-flag-checkered" style="color:var(--brand-pink); font-size:24px; margin-bottom:12px;"></i>
+                    <h3 style="border:none; margin:0; padding:0; font-size:20px;">06. 결론</h3>
+                    <p class="sub-desc-text" style="margin-top:8px;">연구 의의 정리 및 향후 과제 전망</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">02</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>1.1 연구 배경 및 목적 <span style="font-family: var(--font-en); font-size: 18px; color: var(--brand-pink); margin-left: 10px;">Background & Purpose</span></h2>
+                <div class="cn-title">1.1 글로벌 발레코어 미학의 부상과 Z세대 여성 소비자의 니즈 변화</div>
+            </div>
+            <div class="row" style="align-items: center;">
+                <div class="col data-box" style="border-top: 5px solid var(--brand-pink);">
+                    <span class="tag">Trend Analysis</span>
+                    <h3 style="font-size: 17px; margin-bottom: 12px;">발레코어 미학의 글로벌 확산</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                        <div class="stat-box">
+                            <div class="stat-num">+1,566%</div>
+                            <p class="stat-label">Pinterest "Ballet Style" Search<br>(2022, Grazia)</p>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">55.2M</div>
+                            <p class="stat-label">TikTok #balletcore Views<br>(2022, Lyst Q3)</p>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">+3,692%</div>
+                            <p class="stat-label">번개장터 "발레코어" 검색<br>(2023, 상명대학교 학보)</p>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">25%</div>
+                            <p class="stat-label">Gen Z 2030 글로벌 소비 점유율<br>(McKinsey, 2023)</p>
+                        </div>
+                    </div>
+                    <p class="kr-text" style="font-size:12px;">Miu Miu 2022FW 발레 플랫부터 촉발된 발레코어 트렌드가 한·중 양국 Z세대 시장에서 지속적 성장세를 보임.</p>
+                </div>
+
+                <div class="col-30 center-all" style="position: relative;">
+                    <div class="purpose-circle">
+                        <i class="fa-solid fa-bullseye" style="color: var(--brand-pink); font-size: 26px; margin-bottom: 8px;"></i>
+                        <h3 style="font-size: 16px; border:none; margin:0;">연구 목적</h3>
+                        <p class="sub-desc-text" style="font-weight: bold; color: var(--brand-dark-pink); margin-bottom:8px;">주요 지향점</p>
+                        <p class="kr-text" style="font-size: 11px; font-weight: 600;">발레코어 미학의<br>시각 언어 체계화 및<br><b>Z세대 여성 타깃<br>브랜드 디자인 방법론 구축</b></p>
+                    </div>
+                </div>
+
+                <div class="col data-box" style="border-top: 5px solid var(--brand-pink);">
+                    <span class="tag">Research Gap</span>
+                    <h3 style="font-size: 17px; margin-bottom: 12px;">학술적 공백 및 시장 기회</h3>
+                    <div style="border-left: 3px solid var(--brand-pink); padding-left: 10px; margin-bottom: 12px;">
+                        <b class="kr-text" style="font-size:13px; font-weight:700;">학술적 공백</b>
+                        <p class="sub-desc-text" style="font-size: 11px;">현 학계 내 시각 언어 및 디자인 방법론 관점의 체계적 연구 부재.</p>
+                    </div>
+                    <div style="border-left: 3px solid var(--brand-pink); padding-left: 10px; margin-bottom: 12px;">
+                        <b class="kr-text" style="font-size:13px; font-weight:700;">시장 공백</b>
+                        <p class="sub-desc-text" style="font-size: 11px;">한·중 양국 시장 내 발레코어 미학을 시스템화한 라이프스타일 브랜드 부재.</p>
+                    </div>
+                    <div style="border-left: 3px solid var(--brand-pink); padding-left: 10px; margin-bottom: 12px;">
+                        <b class="kr-text" style="font-size:13px; font-weight:700;">소비자 요구</b>
+                        <p class="sub-desc-text" style="font-size: 11px;">Z세대 여성층의 심미적 분위기, 정서적 치유, 소셜 공유 가치 지향 선호.</p>
+                    </div>
+                    <div style="border-top: 1px dashed var(--brand-pink); padding-top: 10px; margin-top: 10px;">
+                        <p class="kr-text" style="font-size: 12.5px; font-weight: 600; color: var(--text-main); line-height: 1.5; letter-spacing: -0.3px;">
+                            발레코어는 Z세대 여성의 심미적·정서적 소비 코드를 형성하고 있다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <p class="footnote">자료출처: Grazia (2022); Lyst Q3 Report (2022); 상명대학교 학보 (2023); McKinsey & Company (2023).</p>
+        </div>
+        <div class="page-num">03</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>1.2 연구 범위 및 방법 <span style="font-family: var(--font-en); font-size: 18px; color: var(--brand-pink); margin-left: 10px;">Scope & Methodology</span></h2>
+                <div class="cn-title">1.2 문헌 연구, 사례 분석, 디자인 실무를 연계한 통합 연구 프레임워크</div>
+            </div>
+            <div class="row">
+                <div class="col-40 data-box" style="border-left: 6px solid var(--brand-pink);">
+                    <h3>연구 범위 (Scope)</h3>
+                    <div style="margin-top: 15px;">
+                        <span style="color: var(--brand-dark-pink); font-weight: bold; font-size: 13px;">[내용적 범위]</span>
+                        <p class="kr-text" style="font-size: 12px; margin-top: 5px; margin-bottom: 12px;">발레코어 미학 시각 특징 + Z세대 여성 미학 선호 + 브랜드 아이덴티티 + 패키지 디자인의 4가지 핵심 차원</p>
+                        <span style="color: var(--brand-dark-pink); font-weight: bold; font-size: 13px;">[대상적 범위]</span>
+                        <p class="kr-text" style="font-size: 12px; margin-top: 5px; margin-bottom: 12px;">18-28세 Z세대 여성을 타깃으로 하는 라이프스타일 브랜드 'Milk & Ribbon'</p>
+                        <span style="color: var(--brand-dark-pink); font-weight: bold; font-size: 13px;">[지역적 범위]</span>
+                        <p class="kr-text" style="font-size: 12px; margin-top: 5px;">한국 및 중국 Z세대 여성 소비 시장</p>
+                    </div>
+                </div>
+                <div class="col-60 data-box" style="border-right: 6px solid var(--brand-pink);">
+                    <h3>연구 방법 (Methodology)</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
+                        <div style="display: flex; align-items: center; gap: 12px; background: #FFF9FA; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <div style="background: var(--brand-pink); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 13px; flex-shrink: 0;">01</div>
+                            <div><span class="kr-text" style="font-weight: 700; font-size: 13px;">문헌 연구법 (Literature Review)</span><p class="sub-desc-text" style="font-size: 11px;">제2장: 발레코어 미학 특징 정립, Z세대 소비 성향, 브랜드 및 패키지 디자인 이론 구축</p></div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; background: #FFF9FA; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <div style="background: var(--brand-pink); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 13px; flex-shrink: 0;">02</div>
+                            <div><span class="kr-text" style="font-weight: 700; font-size: 13px;">사례 분석법 (Case Study)</span><p class="sub-desc-text" style="font-size: 11px;">제3장: 글로벌 대표 6개 브랜드의 시각적 요소 구성 및 전략 경로 횡적 비교 분석</p></div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; background: var(--brand-dark-pink); color: white; padding: 10px; border-radius: 8px;">
+                            <div style="background: white; color: var(--brand-dark-pink); width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 13px; flex-shrink: 0;">03</div>
+                            <div><span class="kr-text" style="font-weight: 700; color:white; font-size: 13px;">디자인 실무법 (Design Practice)</span><p style="font-size: 11px; color: #fff; font-family: var(--font-kr); margin-top:3px;">제4장: Milk & Ribbon 통합 브랜드 풀패키지 디자인 구축 및 제5장 자체 평가 검증</p></div>
+                        </div>
+                    </div>
+                    <p class="footnote" style="margin-top: 10px;">※ 본 연구는 대학내일20대연구소(2024), Edelman(2023), Mintel(2023) 등 공신력 있는 기관의 보고서 데이터를 분석에 반영함.</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">04</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>1.3 연구 흐름도 <span style="font-family: var(--font-en); font-size: 18px; color: var(--brand-pink); margin-left: 10px;">Research Flowchart</span></h2>
+                <div class="cn-title">1.3 이론적 고찰에서 실무 도출까지의 체계적 연구 흐름도</div>
+            </div>
+            <div class="row" style="position: relative; margin-top: 10px;">
+                <div style="position: absolute; top: 120px; left: 50px; right: 50px; height: 2px; background: repeating-linear-gradient(to right, var(--brand-pink), var(--brand-pink) 10px, transparent 10px, transparent 20px); z-index: 1;"></div>
+                
+                <div class="phase-column">
+                    <div class="phase-header">Step 01<span>계획 및 기초</span></div>
+                    <div class="content-card">
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">연구 배경·목적</span><p class="sub-desc-text" style="font-size:11.5px;">연구 방향성 설정</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">범위 및 방법</span><p class="sub-desc-text" style="font-size:11.5px;">연구 범위 정의</p></div></div>
+                    </div>
+                    <p class="sub-desc-text" style="font-size: 10px; text-align: center;">제1장</p>
+                </div>
+
+                <div class="phase-column">
+                    <div class="phase-header">Step 02<span>이론적 고찰</span></div>
+                    <div class="content-card">
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">발레코어 미학</span><p class="sub-desc-text" style="font-size:11.5px;">5대 특징 도출</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">Z세대 여성</span><p class="sub-desc-text" style="font-size:11.5px;">소비자 심리 분석</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">브랜드·패키지</span><p class="sub-desc-text" style="font-size:11.5px;">디자인 이론 프레임워크</p></div></div>
+                    </div>
+                    <p class="sub-desc-text" style="font-size: 10px; text-align: center;">제2장</p>
+                </div>
+
+                <div class="phase-column">
+                    <div class="phase-header">Step 03<span>사례 분석</span></div>
+                    <div class="content-card">
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">6개 브랜드 분석</span><p class="sub-desc-text" style="font-size:11.5px;">브랜드 간 횡적 비교</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">5대 원칙 도출</span><p class="sub-desc-text" style="font-size:11.5px;">5대 디자인 원칙 수립</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">전략 경로 선정</span><p class="sub-desc-text" style="font-size:11.5px;">전략적 전개 경로 설정</p></div></div>
+                    </div>
+                    <p class="sub-desc-text" style="font-size: 10px; text-align: center;">제3장</p>
+                </div>
+
+                <div class="phase-column">
+                    <div class="phase-header" style="background: var(--brand-dark-pink);">Step 04<span>디자인 실무</span></div>
+                    <div class="content-card" style="border: 2px solid var(--brand-pink); box-shadow: 0 5px 15px rgba(232,180,184,0.3);">
+                        <div class="step-item"><i class="fa-solid fa-star" style="color:var(--brand-pink); margin-top: 3px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">브랜드 콘셉트</span><p class="sub-desc-text" style="font-size:11.5px;">핵심 콘셉트 정의</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-star" style="color:var(--brand-pink); margin-top: 3px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">BI 시스템</span><p class="sub-desc-text" style="font-size:11.5px;">시각 아이덴티티 수립</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-star" style="color:var(--brand-pink); margin-top: 3px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">패키지·응용</span><p class="sub-desc-text" style="font-size:11.5px;">패키지 및 전방위 어플리케이션</p></div></div>
+                    </div>
+                    <p class="sub-desc-text" style="font-size: 10px; text-align: center;">제4장 ★</p>
+                </div>
+
+                <div class="phase-column">
+                    <div class="phase-header">Step 05<span>평가 및 결론</span></div>
+                    <div class="content-card">
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">시각 구현 평가</span><p class="sub-desc-text" style="font-size:11.5px;">5대 차원 자체 평가</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">Z세대 적합성</span><p class="sub-desc-text" style="font-size:11.5px;">소비자 적합성 검증</p></div></div>
+                        <div class="step-item"><i class="fa-solid fa-chevron-right" style="color:var(--brand-pink); margin-top: 4px;"></i><div><span class="kr-text" style="font-size:13px; font-weight:700;">의의·한계·전망</span><p class="sub-desc-text" style="font-size:11.5px;">연구 시사점 및 제언</p></div></div>
+                    </div>
+                    <p class="sub-desc-text" style="font-size: 10px; text-align: center;">제5-6장</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">05</div>
+    </div>
+
+    <div class="slide">
+        <div class="watermark">Aesthetics</div>
+        <div class="slide-content">
+            <div class="header">
+                <h2>2.1 발레코어 미학의 5대 시각적 특징</h2>
+                <div class="cn-title">2.1 발레코어 미학 고찰 및 5대 시각적 차원 분류 (제2.1.2절 기반)</div>
+            </div>
+
+            <div class="row" style="display: flex !important; align-items: flex-start !important; gap: 30px !important; width: 100% !important; flex: 1 !important;">
+                <div class="col col-40" style="flex: 0 0 40% !important; max-width: 35% !important;">
+                    <p class="kr-text" style="font-size: 14px; font-weight: 600;">
+                        발레코어는 색채, 소재, 상징, 형태, 분위기로 구성된 독자적인 시각 언어 체계이다.<br>
+                    </p>
+                    
+                    <div class="p6-tag-list" style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                        <div class="p6-tag-item" style="display: flex; align-items: center; gap: 12px;">
+                            <div class="p6-capsule cap-color">색채 Color</div>
+                            <div class="p6-desc" style="font-size: 13px;">저채도 파스텔: 베이비핑크, 누드, 아이보리</div>
+                        </div>
+                        <div class="p6-tag-item" style="display: flex; align-items: center; gap: 12px;">
+                            <div class="p6-capsule cap-mate">재질 Material</div>
+                            <div class="p6-desc" style="font-size: 13px;">튤, 쉬폰, 새틴, 실크, 레이스</div>
+                        </div>
+                        <div class="p6-tag-item" style="display: flex; align-items: center; gap: 12px;">
+                            <div class="p6-capsule cap-symb">기호 Symbol</div>
+                            <div class="p6-desc" style="font-size: 13px;">리본, 발레슈즈, 진주, 꽃</div>
+                        </div>
+                        <div class="p6-tag-item" style="display: flex; align-items: center; gap: 12px;">
+                            <div class="p6-capsule cap-shap">형태 Shape</div>
+                            <div class="p6-desc" style="font-size: 13px;">유동적·낭만적 실루엣</div>
+                        </div>
+                        <div class="p6-tag-item" style="display: flex; align-items: center; gap: 12px;">
+                            <div class="p6-capsule cap-mood">분위기 Mood</div>
+                            <div class="p6-desc" style="font-size: 13px;">낭만적·치유적·소녀적 분위기 형성</div>
+                        </div>
+                    </div>
+                    <p class="footnote" style="font-size: 10px; color: var(--text-sub); margin-top: 15px; font-style: italic;">자료출처: 나무위키 (2024); McLaren (2024, The Conversation); 제2.1절 문헌고찰.</p>
+                </div>
+
+                <div class="col col-60" style="flex: 0 0 60% !important; max-width: 60% !important; height: 460px !important; display: flex !important;">
+                    <div style="width: 100% !important; height: 100% !important; border: 1px solid var(--border-color) !important; border-radius: 15px !important; background-color: #ffffff !important; overflow: hidden !important; position: relative !important; box-shadow: 0 10px 30px rgba(232,180,184,0.1) !important; display: flex !important; align-items: center !important; justify-content: center !important;">
+                        
+                        <img src="06_moodboard.png" alt="Balletcore Moodboard" style="width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; display: block !important; margin: 0 auto !important;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <div style="display: none; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center; color: var(--brand-dark-pink); background: #FFF8F9; padding: 20px; text-align: center; position: absolute; top:0; left:0;">
+                            <i class="fa-regular fa-image" style="font-size: 45px; margin-bottom: 15px;"></i>
+                            <p class="sub-desc-text" style="font-size: 14px; font-weight: 600;">[ 이론 고찰 무드보드 이미지 로드 실패 ]</p>
+                            <p class="sub-desc-text" style="font-size: 11px; margin-top: 6px; color: var(--text-sub);">웹페이지에서 <b>Cmd+Shift+R</b>을 눌러 로컬 서버 캐시를 새로고침하십시오.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">06</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>2.2 Z세대 여성 소비자의 4대 핵심 요구</h2>
+                <div class="cn-title">2.2 Z세대 여성 소비자의 내재적 성향 및 4대 핵심 요구 차원 (제2.2절 기반)</div>
+            </div>
+            <div class="row" style="display: flex !important; align-items: stretch !important; gap: 25px !important; width: 100% !important;">
+                <div class="col col-35" style="flex: 0 0 35% !important; max-width: 35% !important; height: 450px !important;">
+                    <div class="img-placeholder" style="background: #ffffff !important; border-radius: 16px !important; height: 100% !important; overflow: hidden !important; border: 1px solid var(--border-color) !important; box-shadow: 0 10px 30px rgba(232,180,184,0.1) !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; position: relative !important;">
+                        
+                        <img src="07_1.png" alt="Target Audience Illustration" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        
+                        <div style="display: none; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center; color: var(--brand-dark-pink); background: #FFF8F9; padding: 20px; text-align: center; position: absolute; top:0; left:0;">
+                            <i class="fa-solid fa-user-astronaut" style="font-size: 40px; margin-bottom: 15px;"></i>
+                            <p class="sub-desc-text" style="font-size: 12px; font-weight: 600;">[ 타깃 페르소나 이미지 로드 실패 ]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col col-65" style="flex: 0 0 65% !important; max-width: 65% !important; display: flex; flex-direction: column; gap: 10px; padding-left: 10px;">
+                    <div class="data-box" style="margin:0; padding: 14px; border-left: 5px solid var(--brand-dark-pink);">
+                        <h3 style="font-size:16px; margin-bottom: 3px; border:none; padding:0;"><i class="fa-solid fa-eye" style="color:var(--brand-pink); margin-right: 6px;"></i>1. 심미적 요구</h3>
+                        <p class="sub-desc-text" style="font-size: 11px;"><b>"분위기감 및 소녀감"</b>: 고유한 브랜드 세계관과 차별화된 시각적 아우라를 통한 아이덴티티 표현.</p>
+                        <p class="footnote" style="margin-top: 3px;">대학내일20대연구소(2024): "추구미", "도달가능미", "핀터레스트 감성"</p>
+                    </div>
+                    <div class="data-box" style="margin:0; padding: 14px; border-left: 5px solid var(--brand-pink);">
+                        <h3 style="font-size:16px; margin-bottom: 3px; border:none; padding:0;"><i class="fa-solid fa-heart" style="color:var(--brand-pink); margin-right: 6px;"></i>2. 정서적 요구</h3>
+                        <p class="sub-desc-text" style="font-size: 11px;"><b>"치유감 및 의식감"</b>: 바쁜 현대 라이프스타일 속 정서적 위안과 일상적 개봉 의식의 활력 추구.</p>
+                        <p class="footnote" style="margin-top: 3px;">Mintel (2023): "Soft Living" Global Consumer Trends</p>
+                    </div>
+                    <div class="data-box" style="margin:0; padding: 14px; border-left: 5px solid var(--brand-pink);">
+                        <h3 style="font-size:16px; margin-bottom: 3px; border:none; padding:0;"><i class="fa-solid fa-share-nodes" style="color:var(--brand-pink); margin-right: 6px;"></i>3. 사회적 요구</h3>
+                        <p class="sub-desc-text" style="font-size: 11px;"><b>"공유성 및 인스타그래머블"</b>: 소셜 미디어 상에서의 공유 가치 및 시각적인 포토제닉 요소 판단.</p>
+                        <p class="footnote" style="margin-top: 3px;">Emplifi (2025): "73% Gen Z buy based on aesthetic value"</p>
+                    </div>
+                    <div class="data-box" style="margin:0; padding: 14px; border-left: 5px solid var(--border-color);">
+                        <h3 style="font-size:16px; margin-bottom: 3px; border:none; padding:0;"><i class="fa-solid fa-gift" style="color:var(--brand-pink); margin-right: 6px;"></i>4. 수집적 요구</h3>
+                        <p class="sub-desc-text" style="font-size: 11px;"><b>"선물감 및 세계관"</b>: 제품 소비를 넘어 공간에 전시 및 진열 가능한 미학적 소장 오브제로 인식.</p>
+                        <p class="footnote" style="margin-top: 3px;">Edelman (2023): "79% Gen Z value brand trust"; Innova (2025)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">07</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>2.3 브랜드 아이덴티티 및 패키지 디자인 이론 <span style="font-family: var(--font-en); font-size: 18px; color: var(--brand-pink); margin-left: 10px;">Theoretical Framework</span></h2>
+                <div class="cn-title">2.3 - 2.4 이론적 틀: 브랜드 아이덴티티 및 패키지 디자인의 상호 작용 모델</div>
+            </div>
+            <div class="row">
+                <div class="col data-box">
+                    <span class="tag">Theory 01</span>
+                    <h3>Aaker 브랜드 아이덴티티 4시각 모델</h3>
+                    <p class="sub-desc-text" style="margin-bottom: 12px; font-size: 11px;">David Aaker (1996): Brand Identity Planning Model</p>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
+                        <tr style="background:#FFF5F7;"><th style="padding:8px; border:1px solid var(--border-color); text-align:center; font-size:11px;">주요 관점</th><th style="padding:8px; border:1px solid var(--border-color); text-align:center; font-size:11px;">본 연구의 실무 적용</th></tr>
+                        <tr><td style="padding:8px; border:1px solid var(--border-color); font-weight:bold; font-size:11px;">제품 (Product)</td><td style="padding:8px; border:1px solid var(--border-color); font-size:11px;">발레코어 미학의 라이프스타일 제품군</td></tr>
+                        <tr><td style="padding:8px; border:1px solid var(--border-color); font-weight:bold; font-size:11px;">조직 (Organization)</td><td style="padding:8px; border:1px solid var(--border-color); font-size:11px;">Z세대 여성을 위한 "낭만 큐레이터" 역할 수행</td></tr>
+                        <tr><td style="padding:8px; border:1px solid var(--border-color); font-weight:bold; font-size:11px;">인격 (Person)</td><td style="padding:8px; border:1px solid var(--border-color); font-size:11px;">23세 여성의 사적이고 낭만적인 내면 세계</td></tr>
+                        <tr><td style="padding:8px; border:1px solid var(--border-color); font-weight:bold; font-size:11px; color:var(--brand-dark-pink);">기호 (Symbol)</td><td style="padding:8px; border:1px solid var(--border-color); font-size:11px;"><b>리본/새廷 및 발레 서사 일러스트 모티프</b></td></tr>
+                    </table>
+                    <p class="footnote">Aaker, D. A. (1996). Building Strong Brands. The Free Press.</p>
+                </div>
+                <div class="col data-box">
+                    <span class="tag">Theory 02</span>
+                    <h3>패키지 디자인의 4대 기능</h3>
+                    <p class="sub-desc-text" style="margin-bottom: 12px; font-size: 11px;">Underwood (2003); 문수근 (2006): Package Functions</p>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div style="display: flex; gap: 8px; align-items: center; padding: 8px; background: #FAFAFA; border-radius: 6px;">
+                            <i class="fa-solid fa-shield" style="color:var(--text-sub); width: 20px;"></i>
+                            <div><b class="kr-text" style="font-size: 12px;">보호 기능 Protection</b><p class="sub-desc-text" style="font-size: 10px;">기반 물리적 보호 및 안정성</p></div>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; padding: 8px; background: #FAFAFA; border-radius: 6px;">
+                            <i class="fa-solid fa-hand" style="color:var(--text-sub); width: 20px;"></i>
+                            <div><b class="kr-text" style="font-size: 12px;">편의 기능 Convenience</b><p class="sub-desc-text" style="font-size: 10px;">사용 구조 편의성 및 효율성</p></div>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; padding: 8px; background: #FAFAFA; border-radius: 6px;">
+                            <i class="fa-solid fa-circle-info" style="color:var(--text-sub); width: 20px;"></i>
+                            <div><b class="kr-text" style="font-size: 12px;">정보 전달 Information</b><p class="sub-desc-text" style="font-size: 10px;">정확한 표시 정보 전달 및 신뢰성</p></div>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; padding: 10px; background: var(--brand-dark-pink); border-radius: 6px;">
+                            <i class="fa-solid fa-heart" style="color:white; width: 20px;"></i>
+                            <div><b class="kr-text" style="font-size: 12px; color: white;">감성 / 브랜드 소통 Brand & Emotion</b><p style="font-size: 10px; color: white; font-family: var(--font-kr);">정서적 가치 창출 및 브랜드 소통 활성화 <b>(본 연구 핵심)</b></p></div>
+                        </div>
+                    </div>
+                    <p class="footnote">Underwood (2003); 한승문·김지철 (2008): 브랜드/시각/형태 요소 분류</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">08</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content" style="display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+            
+            <div class="header" style="margin-bottom: 10px !important;">
+                <h2>3.1 사례 분석 프레임워크 및 대상 선정</h2>
+                <div class="cn-title">3.1 글로벌 사례 분석 대상 선정 및 5대 선별 기준 (제3.1절 기반)</div>
+            </div>
+            
+            <p class="kr-text" style="margin-bottom: 15px !important; font-size: 13px; font-weight: 600; line-height: 1.4;">
+                발레코어 미학 관련성, Z세대 여성 타깃, 완전한 비주얼 시스템, 카테고리 다양성, 업계 대표성의 <b>5가지 기준</b>에 따라 6개 브랜드를 선정함.
+            </p>
+            
+            <div class="row" style="display: flex !important; flex-direction: row !important; gap: 25px !important; width: 100% !important; flex: 1 !important; align-items: flex-start !important;">
+                
+                <div style="flex: 0 0 49% !important; max-width: 49% !important; height: 420px !important; display: flex !important; align-items: center !important; justify-content: center !important;">
+                    <img src="09_1.png" alt="Fashion Industry Case Analysis" style="width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important;">
+                </div>
+                
+                <div style="flex: 0 0 49% !important; max-width: 49% !important; height: 420px !important; display: flex !important; align-items: center !important; justify-content: center !important;">
+                    <img src="09_2.png" alt="Beauty Industry Case Analysis" style="width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important;">
+                </div>
+                
+            </div>
+            
+            <p class="footnote" style="margin-top: 15px !important; margin-bottom: 0 !important; padding-top: 6px !important; border-top: 1px dashed var(--border-color) !important; width: 100% !important; font-size: 11px !important; color: var(--text-sub) !important;">
+                분석 차원: 색채 / 로고 / 타이포그래피 / 그래픽 모티프 / 비주얼 스타일 / 시각적 일관성 (총 6개 차원) + 패키지 5대 요소 (한승문·김지철, 2008 참조)
+            </p>
+            
+        </div>
+        <div class="page-num">09</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>3.2 사례 횡적 비교: 시각적 포지셔닝 맵</h2>
+                <div class="cn-title">3.2 포지셔닝 사한 분석을 통한 핵심 전략 경로 도출 (제3.4절 기반)</div>
+            </div>
+            
+            <div class="row" style="display: flex !important; align-items: flex-start !important; gap: 30px !important; width: 100% !important;">
+                
+                <div class="col col-55" style="flex: 0 0 55% !important; max-width: 55% !important; height: 410px !important;">
+                    <div style="width: 100% !important; height: 100% !important; border: 1px solid var(--border-color); border-radius: 16px; background-color: #ffffff; overflow: hidden; box-shadow: 0 10px 30px rgba(232,180,184,0.1); display: flex !important; align-items: center !important; justify-content: center !important;">
+                        <img src="10_1.png" alt="Visual Positioning Map" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                    </div>
+                </div>
+
+                <div class="col col-45" style="flex: 0 0 45% !important; max-width: 45% !important; height: 410px !important; display: flex !important; flex-direction: column !important; margin-left: auto !important;">
+                    <div class="data-box" style="margin: 0 !important; padding: 22px !important; border-top: 4px solid var(--brand-dark-pink) !important; border-radius: 0 0 16px 16px !important; height: 100% !important; box-sizing: border-box !important; background: #FFFBFB !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+                        
+                        <h3 style="font-size: 17px !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-bottom: 10px !important; border-bottom: 1px solid var(--border-color) !important; width: 100% !important;">시장 포지셔닝 인사이트</h3>
+                        
+                        <div style="margin-top: 14px !important;">
+                            <p class="kr-text" style="font-size: 14px !important; font-weight: 700 !important; line-height: 1.4 !important; margin: 0 !important;"><b>① 강한 기호화 그룹</b></p>
+                            <p class="sub-desc-text" style="font-size: 12px !important; color: var(--text-main) !important; margin-top: 4px !important; margin-bottom: 0 !important; line-height: 1.3 !important;">Sandy Liang, Simone Rocha, Flower Knows</p>
+                        </div>
+                        
+                        <div style="margin-top: 14px !important;">
+                            <p class="kr-text" style="font-size: 14px !important; font-weight: 700 !important; line-height: 1.4 !important; margin: 0 !important;"><b>② 절제된 분위기화 그룹</b></p>
+                            <p class="sub-desc-text" style="font-size: 12px !important; color: var(--text-main) !important; margin-top: 4px !important; margin-bottom: 0 !important; line-height: 1.3 !important;">Glossier, Miu Miu</p>
+                        </div>
+                        
+                        <div style="margin-top: 14px !important;">
+                            <p class="kr-text" style="font-size: 14px !important; font-weight: 700 !important; line-height: 1.4 !important; color: var(--brand-dark-pink) !important; margin: 0 !important;"><b>③ Milk & Ribbon 포지션</b></p>
+                            <p class="sub-desc-text" style="font-size: 12px !important; color: var(--text-main) !important; margin-top: 4px !important; margin-bottom: 0 !important; line-height: 1.4 !important;"><b>"중간 가격대 + 강한 기호화 위주"</b> 의 시장 공백 지점을 타깃으로 함.</p>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="page-num">10</div>
+    </div>
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>3.3 5대 핵심 디자인 원칙 도출 <span style="font-family: var(--font-en); font-size: 18px; color: var(--brand-pink); margin-left: 10px;">Five Core Principles</span></h2>
+                <div class="cn-title">3.3 5대 핵심 디자인 원칙 도출 및 실무 전개 가이드라인 연계</div>
+            </div>
+            <table style="margin-top: 10px;">
+                <tr>
+                    <th style="width: 22%;">디자인 원칙</th>
+                    <th style="width: 38%;">핵심 개념 정의</th>
+                    <th style="width: 25%;">분석 도출 근거</th>
+                    <th style="width: 15%;">제4장 실무 적용</th>
+                </tr>
+                <tr>
+                    <td style="text-align: left;"><strong>1. 안정적인 핵심 색채</strong><br><span class="sub-desc-text" style="font-size: 10px;">독자적 색채 정체성 확립</span></td>
+                    <td class="kr-text" style="text-align: left; font-size: 12px;">단일 메인 컬러(밀크 핑크)를 모든 접점에서 반복하여 시각적 앵커 구축</td>
+                    <td class="sub-desc-text" style="text-align: left; font-size: 11px;">Glossier (Glossier Pink), Sandy Liang (베이비 핑크)</td>
+                    <td class="kr-text" style="font-size: 11px;">4.3.1 컬러 시스템</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;"><strong>2. 절제된 로고 + 보조 비주얼</strong><br><span class="sub-desc-text" style="font-size: 10px;">로고 장치의 효율적 배분</span></td>
+                    <td class="kr-text" style="text-align: left; font-size: 12px;">로고는 간결, 발레코어 분위기는 보조 그래픽·이미지·소재를 통해 전달</td>
+                    <td class="sub-desc-text" style="text-align: left; font-size: 11px;">Sandy Liang, Glossier, Miu Miu</td>
+                    <td class="kr-text" style="font-size: 11px;">4.3.1 로고 시스템</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;"><strong>3. 핵심 장식 기호의 반복</strong><br><span class="sub-desc-text" style="font-size: 10px;">상징적 기호의 전방위 시각화</span></td>
+                    <td class="kr-text" style="text-align: left; font-size: 12px;">리본/새틴을 핵심 시각 모티프로 모든 접점에 반복 사용</td>
+                    <td class="sub-desc-text" style="text-align: left; font-size: 11px;">Sandy Liang (리본), Simone Rocha (진주), Flower Knows (양각)</td>
+                    <td class="kr-text" style="font-size: 11px;">4.3.2 그래픽 시스템</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left;"><strong>4. 의식감 있는 패키지</strong><br><span class="sub-desc-text" style="font-size: 10px;">개봉 경험의 다단계 시퀀스화</span></td>
+                    <td class="kr-text" style="text-align: left; font-size: 12px;">기프트박스 구조, 리본 매듭, 양각 공예로 언박싱 의식 형성</td>
+                    <td class="sub-desc-text" style="text-align: left; font-size: 11px;">Sandy Liang, Flower Knows, Too Faced</td>
+                    <td class="kr-text" style="font-size: 11px;">4.4 패키지 시스템</td>
+                </tr>
+                <tr style="background: #FFF5F7;">
+                    <td style="text-align: left;"><strong>5. 시리즈화 세계관</strong><br><span class="sub-desc-text" style="font-size: 10px;">지속 가능한 시각 서사 확장</span></td>
+                    <td class="kr-text" style="text-align: left; font-size: 12px;">통일된 테마와 비주얼 변화를 통해 지속적 탐험 가능한 브랜드 세계 구축</td>
+                    <td class="sub-desc-text" style="text-align: left; font-size: 11px;">Flower Knows (Swan Ballet 등), Too Faced (Sweet Peach)</td>
+                    <td class="kr-text" style="font-size: 11px;">4.4 Everyday Ballet 에디션</td>
+                </tr>
+            </table>
+            <p class="footnote">출처: 본 연구 제3.4절 사례 분석 종합 시사점; Yin (2018) Case Study Research; Cross (2006) Designerly Ways of Knowing.</p>
+        </div>
+        <div class="page-num">11</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>4.1 디자인 전략 및 방향 설정 <span style="font-family: var(--font-en); font-size: 18px; color: var(--brand-pink); margin-left: 10px;">Design Strategy</span></h2>
+                <div class="cn-title">4.1 디자인 입안 전략: 하이브리드 경로 기반 '강한 기호화 및 절제된 분위기화' 융합 전략</div>
+            </div>
+            <div class="center-all" style="background: var(--white); padding: 30px; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(232,180,184,0.1);">
+                <div style="font-family: var(--font-en); font-style: italic; font-size: 28px; color: var(--brand-dark-pink); margin-bottom: 15px;">
+                    "Symbolization-Oriented with Restrained Mood"
+                </div>
+                <h3 style="font-family: var(--font-kr); font-size: 22px; border:none; margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 15px;">강한 기호화 위주, 절제된 분위기화 보조 전략</h3>
+                
+                <div class="row" style="gap: 30px;">
+                    <div class="col" style="text-align: right; border-right: 2px solid var(--brand-pink); padding-right: 25px;">
+                        <b class="kr-text" style="color:var(--text-main); font-size: 16px; font-weight:700;">[강한 기호화 / Symbolization]</b>
+                        <p class="sub-desc-text" style="margin-top: 5px; font-size: 11px;">강한 기호화: 리본, 새틴 모티프, 서사적 캐릭터 일러스트 배치</p>
+                        <p class="kr-text" style="font-size: 12px; margin-top: 12px; color:var(--text-sub);">리본 모티프를 핵심 시각 기호로 설정, 발레코어 정체성 즉각 구축.<br><br><b>3가지 핵심 자산:</b><br>① 리본/새틴 (시각 코드)<br>② 핑크 (색채 앵커)<br>③ 발레 소녀 (서사 모티프)</p>
+                    </div>
+                    <div class="col" style="text-align: left; padding-left: 10px;">
+                        <b class="kr-text" style="color:var(--text-main); font-size: 16px; font-weight:700;">[절제된 분위기화 / Restrained Mood]</b>
+                        <p class="sub-desc-text" style="margin-top: 5px; font-size: 11px;">절제된 분위기화: 여백의 미, 구조적 타이포그래피, 정제된 그리드 규범</p>
+                        <p class="kr-text" style="font-size: 12px; margin-top: 12px; color:var(--text-sub);">그리드 중심 레이아웃, 저채도 색채, 고전 세리프체로 과도한 장식을 배제.<br><br><b>3가지 균형 장치:</b><br>① 절제된 로고 (얇은 세리프)<br>② 풍부한 여백 (장식 과부하 회피)<br>③ 모던 그리드 (구조적 미)</p>
+                    </div>
+                </div>
+            </div>
+            <p class="footnote">출처: 제3.4절 도출된 두 가지 전략 경로 및 본 연구 4.1.1절 경로 선택 논증</p>
+        </div>
+        <div class="page-num">12</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>4.2 브랜드 콘셉트: Milk & Ribbon</h2>
+                <div class="cn-title">4.2 브랜드 아이덴티티 및 가치 체계 정립</div>
+            </div>
+            <div class="row">
+                <div class="col col-40">
+                    <div class="data-box" style="height: 100%;">
+                        <h3>Brand Naming</h3>
+                        <p style="font-size:28px; font-weight:bold; font-family:var(--font-en); color:var(--brand-dark-pink); text-align: center; margin: 15px 0;">Milk & Ribbon</p>
+                        <p class="sub-desc-text" style="margin-top:12px; border-top:1px solid #eee; padding-top:12px; font-size: 11px;">
+                            <strong style="color: var(--brand-dark-pink);">Milk:</strong> 저채도 핑크·아이보리 컬러웨이, 가벼운 감촉, 시각적 치유, 편안한 일상성<br>
+                            <strong style="color: var(--brand-dark-pink);">Ribbon:</strong> 발레코어 핵심 시각 기호, 클래식 낭만주의, 감성적 선물감, 개봉 의식감
+                        </p>
+                        <p class="kr-text" style="margin-top:15px; font-size:12px; line-height: 1.7;">
+                            "밀크"의 일상성과 편안함 위에 "리본"의 미학적 환상을 더하여, <b>일상 속에 스며드는 예술적 라이프스타일</b>을 제안함.
+                        </p>
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+                            <b class="kr-text" style="font-size: 12px;">Slogan:</b>
+                            <p style="font-family: var(--font-en); font-style: italic; color: var(--brand-dark-pink); font-size: 14px; margin-top: 3px;">"Wearable Romanticism for Everyday"</p>
+                            <p class="sub-desc-text" style="font-size: 10px;">일상 속에서 향유하는 합리적 낭만주의</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col-60">
+                    <div class="data-box" style="height: 100%; padding: 25px;">
+                        <h3>브랜드 핵심 가치 (Core Values)</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">
+                            <div style="display: flex; gap: 12px; align-items: center; padding: 12px; background: #FFF9FA; border-radius: 8px;">
+                                <i class="fa-solid fa-feather" style="color: var(--brand-pink); font-size: 24px; width: 40px; text-align: center;"></i>
+                                <div>
+                                    <b class="kr-text" style="font-size: 14px;">Softness (부드러움)</b>
+                                    <p class="sub-desc-text" style="font-size: 11px;">부드러움: 저채도 컬러 시스템, 가벼운 텍스처, 정서적 교감</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 12px; align-items: center; padding: 12px; background: #FFF9FA; border-radius: 8px;">
+                                <i class="fa-solid fa-heart" style="color: var(--brand-pink); font-size: 24px; width: 40px; text-align: center;"></i>
+                                <div>
+                                    <b class="kr-text" style="font-size: 14px;">Romance (낭만)</b>
+                                    <p class="sub-desc-text" style="font-size: 11px;">낭만: 고전 발레 모티프, 심미적 시각 장치, 스토리텔링 중심 전개</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 12px; align-items: center; padding: 12px; background: #FFF9FA; border-radius: 8px;">
+                                <i class="fa-solid fa-gift" style="color: var(--brand-pink); font-size: 24px; width: 40px; text-align: center;"></i>
+                                <div>
+                                    <b class="kr-text" style="font-size: 14px;">Ritual (의식감)</b>
+                                    <p class="sub-desc-text" style="font-size: 11px;">의식감: 정교한 언박싱 시퀀스, 패키지 물성 대비, 차별화된 다감각 경험</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 18px; padding: 12px; background: var(--brand-dark-pink); color: white; border-radius: 8px;">
+                            <b style="font-family: var(--font-kr); font-size: 13px;">브랜드 세계관 (Brand Worldview)</b>
+                            <p style="font-family: var(--font-kr); font-size: 11px; margin-top: 5px;">"부드러운 일상 속에서 발견하는 서정적 순간" — 23세 여성의 내면적 낭만 세계 구축.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">13</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content" style="padding-bottom: 20px !important;">
+            <div class="header">
+                <h2>4.3 타깃 페르소나 구체화</h2>
+                <div class="cn-title">4.3 타깃 페르소나 구체화 및 정성적 프로파일링</div>
+            </div>
+            
+            <div class="row" style="display: flex !important; align-items: stretch !important; gap: 30px !important; width: 100% !important;">
+                
+                <div class="col" style="flex: 0 0 510px !important; width: 510px !important; height: 460px !important; max-width: 510px !important; min-width: 510px !important;">
+                    <div style="width: 100% !important; height: 100% !important; border: 1px solid var(--border-color); border-radius: 16px; background-color: #ffffff; overflow: hidden; box-shadow: 0 10px 30px rgba(232,180,184,0.1);">
+                        <img src="14_1.png" alt="Target Persona Illustration" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                    </div>
+                </div>
+
+                <div class="col" style="flex: 1 !important; height: 460px !important; display: flex !important; flex-direction: column !important; gap: 9px !important;">
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 11px 16px !important; border-left: 4px solid var(--brand-dark-pink) !important; background: #ffffff !important;">
+                        <b class="kr-text" style="font-size: 13px !important;"><i class="fa-solid fa-id-card" style="color: var(--brand-pink); margin-right: 7px;"></i>인구통계 (Demographics)</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; color: var(--text-main) !important; line-height: 1.4 !important;">18-25세 여성, 한국 및 중국 주요 도시 거주 대학생 및 사회 초년생 레이어</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 11px 16px !important; border-left: 4px solid var(--brand-pink) !important; background: #ffffff !important;">
+                        <b class="kr-text" style="font-size: 13px !important;"><i class="fa-solid fa-brain" style="color: var(--brand-pink); margin-right: 7px;"></i>심리적 특성 (Psychographics)</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; color: var(--text-main) !important; line-height: 1.4 !important;">'자아 발견과 공유성 지향': 높은 비주얼 가치 추구 및 가치관 정체성 형성기의 능동적 내면 표현</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 11px 16px !important; border-left: 4px solid var(--brand-pink) !important; background: #ffffff !important;">
+                        <b class="kr-text" style="font-size: 13px !important;"><i class="fa-solid fa-shopping-bag" style="color: var(--brand-pink); margin-right: 7px;"></i>소비 행동 (Consumer Behavior)</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; color: var(--text-main) !important; line-height: 1.4 !important;">합리적 예산 내 높은 미적 주관 보유, 정서적 만족과 마감 디테일에 기꺼이 지불 용의</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 11px 16px !important; border-left: 4px solid var(--brand-pink) !important; background: #ffffff !important;">
+                        <b class="kr-text" style="font-size: 13px !important;"><i class="fa-solid fa-mobile-screen" style="color: var(--brand-pink); margin-right: 7px;"></i>미디어 활용 (Media Use)</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; color: var(--text-main) !important; line-height: 1.4 !important;">인스타그램, 샤오홍슈, 틱톡 등 비주얼 미디어 고관여군; 언박싱 및 소장 오브제 콘텐츠 생산자</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 12px 16px !important; border-left: 4px solid var(--brand-pink) !important; background: #FFF5F7 !important; flex: 1 !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                        <b class="kr-text" style="font-size: 13px !important; color: var(--brand-dark-pink) !important;"><i class="fa-solid fa-quote-left" style="color: var(--brand-pink); margin-right: 7px;"></i>핵심 인사이트</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; color: var(--text-main) !important; line-height: 1.5 !important;"><b>"소녀감성은 연령에 국한된 생리적 특징이 아니라, 경직된 일상을 거부하고 서정성을 남겨두려는 정신 상태이다."</b></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="page-num">14</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content" style="display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+            
+            <div class="header">
+                <h2>4.4 브랜드 로고 시스템 <span style="font-family: var(--font-en); font-size: 18px; color: var(--brand-pink); margin-left: 10px;">3-Tier Logo System</span></h2>
+                <div class="cn-title">4.4 브랜드 심볼 마크 체계: 3단계 계층 구조 디자인 (제4.3.1절 기반)</div>
+            </div>
+            
+            <div class="row" style="display: flex !important; gap: 20px !important; align-items: stretch !important; width: 100% !important; flex: 1 !important; margin-top: 10px !important;">
+                
+                <div class="col data-box center-all" style="flex: 1 !important; border-top: 4px solid var(--brand-dark-pink) !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; padding: 16px !important; background: #ffffff !important;">
+                    <span class="tag tag-dark">Primary Logo</span>
+                    
+                    <div style="width: 100% !important; height: 200px !important; background: #FFFCFC !important; margin: 12px 0 !important; border-radius: 12px; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; border: 1px solid rgba(232,180,184,0.15);">
+                        <img src="15_1.png" alt="Primary Logo" style="width: 90% !important; height: 90% !important; object-fit: contain !important; display: block !important;">
+                    </div>
+                    
+                    <h3 style="margin-top: 6px !important; width: 100% !important; font-size: 16px !important; border: none !important; text-align: center !important; padding: 0 !important;">주 심볼 (Primary)</h3>
+                    <p class="kr-text" style="font-size: 11px !important; font-weight: 600; text-align: center !important; margin-top: 2px !important;">서사 중심의 고유 심볼 자산</p>
+                    <p class="sub-desc-text" style="font-size: 10px !important; text-align: center !important; margin-top: 6px !important; line-height: 1.4 !important; color: var(--text-main) !important;">행거(일상), 토슈즈(예술), 리본(낭만)의 세 가지 핵심 모티프 융합을 통한 일상의 예술화 가치 구현</p>
+                    
+                    <p class="footnote" style="font-size: 9px !important; margin-top: auto !important; padding-top: 8px !important; text-align: center !important; width: 100% !important; border-top: 1px dashed var(--border-color) !important;">적용 범위: 플랫폼 인터페이스, 비주얼 포스터, 마케팅 공간 터치포인트</p>
+                </div>
+                
+                <div class="col data-box center-all" style="flex: 1 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; padding: 16px !important; background: #ffffff !important;">
+                    <span class="tag">Identification</span>
+                    
+                    <div style="width: 100% !important; height: 200px !important; background: #FFFCFC !important; margin: 12px 0 !important; border-radius: 12px; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; border: 1px solid rgba(232,180,184,0.15);">
+                        <img src="15_2.png" alt="Identification Logo" style="width: 90% !important; height: 90% !important; object-fit: contain !important; display: block !important;">
+                    </div>
+                    
+                    <h3 style="margin-top: 6px !important; width: 100% !important; font-size: 16px !important; border: none !important; text-align: center !important; padding: 0 !important;">보조 로고 (Identification)</h3>
+                    <p class="kr-text" style="font-size: 11px !important; font-weight: 600; text-align: center !important; margin-top: 2px !important;">가독 중심의 서브 브랜드 워드마크</p>
+                    <p class="sub-desc-text" style="font-size: 10px !important; text-align: center !important; margin-top: 6px !important; line-height: 1.4 !important; color: var(--text-main) !important;">유동적 스크립트 서체와 튜튜 실루엣 장식의 구조적 조화, 클래식한 서정성과 우아함 전달</p>
+                    
+                    <p class="footnote" style="font-size: 9px !important; margin-top: auto !important; padding-top: 8px !important; text-align: center !important; width: 100% !important; border-top: 1px dashed var(--border-color) !important;">적용 범위: 의류 행택 시스템, 케어 가이드 서적, 룩북 타이틀 레이아웃</p>
+                </div>
+                
+                <div class="col data-box center-all" style="flex: 1 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; padding: 16px !important; background: #ffffff !important;">
+                    <span class="tag">Monogram</span>
+                    
+                    <div style="width: 100% !important; height: 200px !important; background: #FFFCFC !important; margin: 12px 0 !important; border-radius: 12px; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; border: 1px solid rgba(232,180,184,0.15);">
+                        <img src="15_3.png" alt="Monogram Logo" style="width: 90% !important; height: 90% !important; object-fit: contain !important; display: block !important;">
+                    </div>
+                    
+                    <h3 style="margin-top: 6px !important; width: 100% !important; font-size: 16px !important; border: none !important; text-align: center !important; padding: 0 !important;">모노그램 (Monogram)</h3>
+                    <p class="kr-text" style="font-size: 11px !important; font-weight: 600; text-align: center !important; margin-top: 2px !important;">패턴 전개를 위한 시각 상징 자산</p>
+                    <p class="sub-desc-text" style="font-size: 10px !important; text-align: center !important; margin-top: 6px !important; line-height: 1.4 !important; color: var(--text-main) !important;">'M&R' 이니셜 결합과 리본 루프의 미학적 조합, 소형 하드웨어 및 인쇄 부자재 시스템 최적화</p>
+                    
+                    <p class="footnote" style="font-size: 9px !important; margin-top: auto !important; padding-top: 8px !important; text-align: center !important; width: 100% !important; border-top: 1px dashed var(--border-color) !important;">적용 범위: 금속 단추 엠보싱, 패키지 보조 스티커, 기프트용 왁스 실링 인장</p>
+                </div>
+                
+            </div>
+            
+            <p class="footnote" style="margin-top: 15px !important; margin-bottom: 0 !important;">설계 전략: <b>"절제된 로고 + 풍부한 보조 비주얼"</b> — 작품집 02# 크리에이티브 브랜드 자산 참조 (Wheeler, 2017 디자인 원칙 적용)</p>
+        </div>
+        <div class="page-num">15</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>4.5 컬러 및 그래픽 시스템</h2>
+                <div class="cn-title">4.5 색채 가이드라인 및 서사적 그래픽 모티프 도출 (제4.3.2절 기반)</div>
+            </div>
+            
+            <div class="row" style="display: flex !important; align-items: stretch !important; gap: 25px !important; width: 100% !important;">
+                
+                <div class="col col-50" style="flex: 0 0 50% !important; max-width: 50% !important; display: flex !important; flex-direction: column !important;">
+                    <div class="data-box" style="margin: 0 !important; padding: 20px !important; height: 100% !important; box-sizing: border-box !important; background: #ffffff !important;">
+                        <h3><i class="fa-solid fa-palette" style="color: var(--brand-pink); margin-right: 6px;"></i>주요 색채 (Color Palette)</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 15px; text-align: center;">
+                            <div style="background: transparent;">
+                                <div class="color-chip" style="background: #ECA7AE;"></div>
+                                <p class="kr-text" style="font-size: 11px; font-weight: 700; margin-top: 4px;">스트로베리 밀크 핑크</p>
+                                <p class="sub-desc-text" style="font-size: 9px;">#ECA7AE / Primary</p>
+                            </div>
+                            <div style="background: transparent;">
+                                <div class="color-chip" style="background: #F3CCD0;"></div>
+                                <p class="kr-text" style="font-size: 11px; font-weight: 700; margin-top: 4px;">코튼 캔디 핑크</p>
+                                <p class="sub-desc-text" style="font-size: 9px;">#F3CCD0 / Sub</p>
+                            </div>
+                            <div style="background: transparent;">
+                                <div class="color-chip" style="background: #F4F1E6;"></div>
+                                <p class="kr-text" style="font-size: 11px; font-weight: 700; margin-top: 4px;">크림 아이보리</p>
+                                <p class="sub-desc-text" style="font-size: 9px;">#F4F1E6 / Sub</p>
+                            </div>
+                            <div style="background: transparent;">
+                                <div class="color-chip" style="background: #FFFFFF; border: 1px solid var(--border-color);"></div>
+                                <p class="kr-text" style="font-size: 11px; font-weight: 700; margin-top: 4px;">퓨어 화이트</p>
+                                <p class="sub-desc-text" style="font-size: 9px;">#FFFFFF / Base</p>
+                            </div>
+                            <div style="background: transparent;">
+                                <div class="color-chip" style="background: #BC4052;"></div>
+                                <p class="kr-text" style="font-size: 11px; font-weight: 700; margin-top: 4px;">딥 로즈 레드</p>
+                                <p class="sub-desc-text" style="font-size: 9px;">#BC4052 / Accent</p>
+                            </div>
+                            <div style="background: transparent;">
+                                <div class="color-chip" style="background: #E1EDFF;"></div>
+                                <p class="kr-text" style="font-size: 11px; font-weight: 700; margin-top: 4px;">소프트 블루</p>
+                                <p class="sub-desc-text" style="font-size: 9px;">#E1EDFF / Accent</p>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 10px; background: #FFF9FA; border-radius: 8px; border-left: 3px solid var(--brand-pink);">
+                            <p class="kr-text" style="font-size: 11px;"><b>전략:</b> 메인 + 보조 + 강조의 3단 구조</p>
+                            <p class="sub-desc-text" style="font-size: 10px;">채도 범위 20-40% 제어, 명도 범위 80-95% 지향을 통한 정서 안정감 부여</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col col-50" style="flex: 0 0 50% !important; max-width: 50% !important; display: flex !important; flex-direction: column !important;">
+                    <div class="data-box" style="margin: 0 !important; padding: 20px !important; height: 100% !important; box-sizing: border-box !important; background: #ffffff !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+                        <h3><i class="fa-solid fa-shapes" style="color: var(--brand-pink); margin-right: 6px;"></i>장식 그래픽 (Decorative Graphics)</h3>
+                        
+                        <div style="width: 100% !important; height: 180px !important; background-color: #ffffff !important; border: 1px solid var(--border-color) !important; border-radius: 12px !important; margin-top: 12px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; padding: 12px !important; box-sizing: border-box !important;">
+                            <img src="16_1.png" alt="Decorative Graphics System" style="width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important;">
+                        </div>
+                        
+                        <div style="margin-top: 12px !important;">
+                            <p class="kr-text" style="font-size: 12px; margin: 0 !important;"><b>핵심 모티프:</b></p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px !important;">
+                                <span class="tag" style="font-size: 10px; margin: 0 !important;">리본 Ribbon</span>
+                                <span class="tag" style="font-size: 10px; margin: 0 !important;">새틴 Satin</span>
+                                <span class="tag" style="font-size: 10px; margin: 0 !important;">발레 슈즈 Ballet Shoes</span>
+                                <span class="tag" style="font-size: 10px; margin: 0 !important;">진주 Pearl</span>
+                                <span class="tag" style="font-size: 10px; margin: 0 !important;">꽃 Flower</span>
+                                <span class="tag" style="font-size: 10px; margin: 0 !important;">하트 Heart</span>
+                            </div>
+                            <p class="sub-desc-text" style="font-size: 10px; margin-top: 10px !important; margin-bottom: 0 !important; line-height: 1.4 !important;">모든 그래픽 요소는 고유 선묘 기법을 일관되게 적용하여 면적 채우기를 배제하고 브랜드 시각 구조의 높은 확장성 및 경량감 확보.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div class="page-num">16</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content" style="display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+            
+            <div class="header">
+                <h2>4.6 패키지 디자인: 핵심 박스 시스템 <span style="font-family: var(--font-en); font-size: 18px; color: var(--brand-pink); margin-left: 10px;">Core Package</span></h2>
+                <div class="cn-title">4.6 패키지 디자인 엔지니어링: 핵심 구조 및 다단계 언박싱 시퀀스 (제4.4.1-4.4.2절 기반)</div>
+            </div>
+            
+            <div class="row" style="display: flex !important; align-items: stretch !important; gap: 30px !important; width: 100% !important; flex: 1 !important; margin-top: 5px !important;">
+                
+                <div class="col col-60" style="flex: 0 0 60% !important; max-width: 60% !important; height: 460px !important;">
+                    <div style="display: grid !important; grid-template-columns: 1fr 1fr !important; grid-template-rows: 1fr 1fr !important; gap: 12px !important; height: 100% !important; width: 100% !important;">
+                        
+                        <div style="border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: #ffffff; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 4px 12px rgba(232,180,184,0.06);">
+                            <img src="17_1.png" alt="Core Gift Box Mockup" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                        </div>
+                        
+                        <div style="border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: #ffffff; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 4px 12px rgba(232,180,184,0.06);">
+                            <img src="17_2.png" alt="Tag and Embroidery Details" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                        </div>
+                        
+                        <div style="border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: #ffffff; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 4px 12px rgba(232,180,184,0.06);">
+                            <img src="17_3.png" alt="Full Package Set Visual" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                        </div>
+                        
+                        <div style="border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: #ffffff; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 4px 12px rgba(232,180,184,0.06);">
+                            <img src="17_4.png" alt="Internal Structure and Liner" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="col col-40" style="flex: 0 0 40% !important; max-width: 40% !important; height: 460px !important; display: flex !important; flex-direction: column !important; gap: 10px !important; justify-content: flex-start !important;">
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 14px 18px !important; background: #ffffff !important;">
+                        <span class="tag">Behavioral Level</span>
+                        <h3 style="font-size: 15px !important; border: none !important; padding: 0 !important; margin-top: 6px !important; margin-bottom: 0 !important;">언박싱 시퀀스 (4단계)</h3>
+                        <ol style="font-family: var(--font-kr); font-size: 11px; color: var(--text-main); margin-top: 8px !important; padding-left: 18px; line-height: 1.5;">
+                            <li style="margin-bottom: 4px;"><b>리본 해제</b> <span class="sub-desc-text" style="font-size: 9px; color: var(--text-sub);">실크 리본 노트 해제</span></li>
+                            <li style="margin-bottom: 4px;"><b>박스 개봉</b> <span class="sub-desc-text" style="font-size: 9px; color: var(--text-sub);">상단 아우터 플랩 오픈</span></li>
+                            <li style="margin-bottom: 4px;"><b>내부 발견</b> <span class="sub-desc-text" style="font-size: 9px; color: var(--text-sub);">구조적 버티컬 내장재 노출</span></li>
+                            <li style="margin-bottom: 0;"><b>증정물 확인</b> <span class="sub-desc-text" style="font-size: 9px; color: var(--text-sub);">서브 브랜딩 부자재 및 스테이셔너리 인지</span></li>
+                        </ol>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 14px 18px !important; background: #ffffff !important;">
+                        <span class="tag">Materials & Crafts</span>
+                        <h3 style="font-size: 15px !important; border: none !important; padding: 0 !important; margin-top: 6px !important; margin-bottom: 0 !important;">소재 및 공예</h3>
+                        <ul style="font-family: var(--font-kr); font-size: 11px; color: var(--text-main); list-style: none; margin-top: 8px !important; line-height: 1.5;">
+                            <li style="margin-bottom: 5px;"><i class="fa-solid fa-check" style="color:var(--brand-pink); margin-right: 4px;"></i> <b>박스:</b> 펄 코팅 고평량 카드지</li>
+                            <li style="margin-bottom: 5px;"><i class="fa-solid fa-check" style="color:var(--brand-pink); margin-right: 4px;"></i> <b>리본:</b> 새틴 광택 피니시 실크 스트랩</li>
+                            <li style="margin-bottom: 5px;"><i class="fa-solid fa-check" style="color:var(--brand-pink); margin-right: 4px;"></i> <b>공예:</b> 정밀 핫스탬핑 핑크박 및 디테일 정밀 양각 프레스</li>
+                            <li style="margin-bottom: 0;"><i class="fa-solid fa-check" style="color:var(--brand-pink); margin-right: 4px;"></i> <b>실링:</b> M&R 모노그램 맞춤 왁스 메탈릭 인장</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: var(--brand-dark-pink) !important; color: white !important; padding: 12px 16px !important; border-radius: 8px !important; margin-top: auto !important; box-shadow: 0 4px 12px rgba(212,140,149,0.15);">
+                        <p style="font-family: var(--font-kr); font-size: 12px; font-weight: 600; margin: 0 !important;"><i class="fa-solid fa-quote-left"></i> 의식감 = 일상 속 작은 사치</p>
+                        <p style="font-family: var(--font-kr); font-size: 10px; margin-top: 4px !important; margin-bottom: 0 !important; color: rgba(255,255,255,0.85) !important;">의식감 = 평범한 일상 속 특별한 서정적 향유 코드</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <div class="page-num">17</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content" style="display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+            <div class="header" style="margin-bottom: 15px !important;">
+                <h2>4.7 패키지 디자인: 어플리케이션 굿즈</h2>
+                <div class="cn-title">4.7 응용 어플리케이션 전개: 패션 부자재 및 라이프스타일 오브제 확장 (제4.4.3节 기반)</div>
+            </div>
+            
+            <div class="row" style="display: flex !important; align-items: stretch !important; gap: 25px !important; width: 100% !important; flex: none !important; margin-bottom: 15px !important;">
+                
+                <div class="col col-50" style="flex: 0 0 50% !important; max-width: 50% !important; height: 310px !important;">
+                    <div style="width: 100% !important; height: 100% !important; border: 1px solid var(--border-color); border-radius: 12px; background-color: #ffffff; overflow: hidden; box-shadow: 0 8px 25px rgba(232,180,184,0.08); display: flex !important; align-items: center !important; justify-content: center !important;">
+                        <img src="18_1.png" alt="Application Goods Layout 1" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                    </div>
+                </div>
+                
+                <div class="col col-50" style="flex: 0 0 50% !important; max-width: 50% !important; height: 310px !important;">
+                    <div style="width: 100% !important; height: 100% !important; border: 1px solid var(--border-color); border-radius: 12px; background-color: #ffffff; overflow: hidden; box-shadow: 0 8px 25px rgba(232,180,184,0.08); display: flex !important; align-items: center !important; justify-content: center !important;">
+                        <img src="18_2.png" alt="Application Goods Layout 2" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="data-box" style="margin: 0 !important; padding: 18px !important; border-left: 5px solid var(--brand-dark-pink) !important; background: #ffffff !important; flex: 1 !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                <div style="display: grid !important; grid-template-columns: 1fr 1fr 1fr 1fr !important; gap: 15px !important; width: 100% !important;">
+                    <div>
+                        <b class="kr-text" style="font-size: 13px; font-weight: 700;"><i class="fa-solid fa-shirt" style="color: var(--brand-pink); margin-right: 5px;"></i>의류 (Apparel)</b>
+                        <p class="sub-desc-text" style="font-size: 11px; margin-top: 3px;">시그니처 자수 그래픽 티셔츠, 레이스 블라우스, 전용 니삭스 제품군 패키징</p>
+                    </div>
+                    <div>
+                        <b class="kr-text" style="font-size: 13px; font-weight: 700;"><i class="fa-solid fa-bag-shopping" style="color: var(--brand-pink); margin-right: 5px;"></i>가방 (Bags)</b>
+                        <p class="sub-desc-text" style="font-size: 11px; margin-top: 3px;">패브릭 코튼 토트백, 새틴 직조 스트링 실크 파우치 팩</p>
+                    </div>
+                    <div>
+                        <b class="kr-text" style="font-size: 13px; font-weight: 700;"><i class="fa-solid fa-mug-hot" style="color: var(--brand-pink); margin-right: 5px;"></i>생활용품</b>
+                        <p class="sub-desc-text" style="font-size: 11px; margin-top: 3px;">세라믹 브랜딩 머그, 다이어리 북커버 디렉토리, 미니 컴팩트 뷰티 핸드미러</p>
+                    </div>
+                    <div>
+                        <b class="kr-text" style="font-size: 13px; font-weight: 700;"><i class="fa-solid fa-tag" style="color: var(--brand-pink); margin-right: 5px;"></i>증정물 (Goods)</b>
+                        <p class="sub-desc-text" style="font-size: 11px; margin-top: 3px;">다이어리 스티커 팩, 슬로건 감사 카드, 의류 입체 행택 레이어, 왁스 실링 실물 키트</p>
+                    </div>
+                </div>
+                <p class="footnote" style="margin-top: 12px !important; margin-bottom: 0 !important; padding-top: 6px !important; border-top: 1px dashed var(--border-color) !important; width: 100% !important;">전략: <b>"리본 모티프"</b>가 모든 굿즈에 반복되어 시각적 일관성 확보 (Sandy Liang 사례 참조)</p>
+            </div>
+        </div>
+        <div class="page-num">18</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content" style="display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+            
+            <div class="header">
+                <h2>4.8 응용 디자인: 룩북 (Everyday Ballet)</h2>
+                <div class="cn-title">4.8 비주얼 브랜딩 실무: 룩북 편집 레이아웃 및 이미지 연출 전략 (제4.5절 기반)</div>
+            </div>
+            
+            <div class="row" style="display: flex !important; align-items: stretch !important; gap: 25px !important; width: 100% !important; flex: 1 !important; margin-top: 5px !important;">
+                
+                <div class="col col-65" style="flex: 0 0 65% !important; max-width: 65% !important; height: 450px !important;">
+                    <div style="width: 100% !important; height: 100% !important; border: 1px solid var(--border-color); border-radius: 16px; background-color: #ffffff; overflow: hidden; box-shadow: 0 10px 30px rgba(232,180,184,0.1); display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; box-sizing: border-box !important;">
+                        <img src="19_1.png" alt="Look Book Spreads Visual" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                    </div>
+                </div>
+                
+                <div class="col col-35" style="flex: 0 0 35% !important; max-width: 35% !important; height: 450px !important; display: flex !important; flex-direction: column !important; gap: 10px !important; justify-content: flex-start !important;">
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 15px !important; border-top: 3px solid var(--brand-dark-pink) !important; background: #ffffff !important;">
+                        <span class="tag tag-dark">Series</span>
+                        <h3 style="font-size: 18px !important; border: none !important; padding: 0 !important; margin-top: 5px !important; font-family: var(--font-en) !important; font-style: italic !important;">"Everyday Ballet"</h3>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important;">'에브리데이 발레' 시즌 에디션 — 브랜드 메인 시각 서사 구성</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 12px !important; background: #ffffff !important;">
+                        <b class="kr-text" style="font-size: 12px !important;">Slogan System:</b>
+                        <p style="font-family: var(--font-en) !important; font-style: italic !important; font-size: 13px !important; color: var(--brand-dark-pink) !important; margin-top: 5px !important; margin-bottom: 0 !important;">"Stay soft, but structured."</p>
+                        <p style="font-family: var(--font-en) !important; font-style: italic !important; font-size: 13px !important; color: var(--brand-dark-pink) !important; margin-top: 2px !important; margin-bottom: 0 !important;">"Softness is strength."</p>
+                        <p class="sub-desc-text" style="font-size: 10px !important; margin-top: 5px !important; margin-bottom: 0 !important;">'유연함이 지닌 힘' — 소비지 타깃층과의 깊은 내면 정서 및 철학적 공감대 형성</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 12px !important; background: #FFF5F7 !important; flex: 1 !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                        <b class="kr-text" style="font-size: 12px !important; margin: 0 !important;"><i class="fa-solid fa-camera" style="color: var(--brand-pink); margin-right: 4px;"></i>촬영 스타일</b>
+                        <p class="sub-desc-text" style="font-size: 10px !important; margin-top: 5px !important; margin-bottom: 0 !important; line-height: 1.4 !important; color: var(--text-main) !important;">소프트 디퓨즈 라이팅 · 저채도 하이키 플랫 배경 · 서정적 감성 포징 가이드 · 미디엄 클로즈업 및 여백 인덱싱 레이아웃</p>
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+            <p class="footnote" style="margin-top: 15px !important; margin-bottom: 0 !important; padding-top: 5px !important; border-top: 1px dashed var(--border-color) !important; width: 100% !important;">
+                시리즈 전략: Flower Knows (Swan Ballet, Strawberry Rococo) 및 Too Faced (Sweet Peach) 사례에서 도출된 "시리즈화 = 브랜드 세계관 구축" 원칙 적용
+            </p>
+            
+        </div>
+        <div class="page-num">19</div>
+    </div>
+    <div class="slide">
+        <div class="slide-content" style="display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+            
+            <div class="header">
+                <h2>4.9 응용 디자인: 포스터 및 인쇄물</h2>
+                <div class="cn-title">4.9 광고 커뮤니케이션: 프로모션 포스터 및 인쇄 매체 제작 사양</div>
+            </div>
+            
+            <div class="row" style="margin-bottom: 15px !important; flex: none !important;">
+                <div class="col" style="height: 380px !important; width: 100% !important;">
+                    <div style="width: 100% !important; height: 100% !important; border: 1px solid var(--border-color); border-radius: 16px; background: #FFF5F7 !important; overflow: hidden; box-shadow: 0 10px 30px rgba(232,180,184,0.1); display: flex !important; align-items: center !important; justify-content: center !important; padding: 12px !important; box-sizing: border-box !important;">
+                        <img src="20_1.png" alt="Brand Posters Visual" style="width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important;">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row" style="display: flex !important; gap: 20px !important; align-items: stretch !important; width: 100% !important; flex: 1 !important;">
+                
+                <div class="col data-box" style="margin: 0 !important; padding: 14px 16px !important; background: #ffffff !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                    <b class="kr-text" style="font-size: 13px; font-weight: 700;"><i class="fa-solid fa-image" style="color: var(--brand-pink); margin-right: 5px;"></i>비주얼 구성</b>
+                    <p class="sub-desc-text" style="font-size: 11px; margin-top: 5px; color: var(--text-main); margin-bottom: 0; line-height: 1.4;">선묘 일러스트레이션 구조 전개 + 서정적 하트 레이스 프레임워크 + 오너먼트 왁스 실링 자산 + 고전 세리프 타이포그래피 혼용</p>
+                </div>
+                
+                <div class="col data-box" style="margin: 0 !important; padding: 14px 16px !important; background: #ffffff !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                    <b class="kr-text" style="font-size: 13px; font-weight: 700;"><i class="fa-solid fa-quote-left" style="color: var(--brand-pink); margin-right: 5px;"></i>슬로건 체계</b>
+                    <p class="sub-desc-text" style="font-size: 11px; margin-top: 5px; color: var(--text-main); margin-bottom: 0; line-height: 1.4;">독자적인 3대 슬로건 시스템 연계를 통한 다차원 브랜드 메시지 각인 및 낭만주의 담론 체계화</p>
+                </div>
+                
+                <div class="col data-box" style="margin: 0 !important; padding: 14px 16px !important; background: #ffffff !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                    <b class="kr-text" style="font-size: 13px; font-weight: 700;"><i class="fa-solid fa-print" style="color: var(--brand-pink); margin-right: 5px;"></i>인쇄 공예</b>
+                    <p class="sub-desc-text" style="font-size: 11px; margin-top: 5px; color: var(--text-main); margin-bottom: 0; line-height: 1.4;">고급 수입 은광珠光纸 매체 매칭 + 스페셜 피그먼트 핑크 박 가공 + 부분 에폭시 입체 UV 스크린 공정 + 커스텀 도무송 반경 배정</p>
+                </div>
+                
+            </div>
+            
+        </div>
+        <div class="page-num">20</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content" style="display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+            
+            <div class="header">
+                <h2>4.10 응용 디자인: 오프라인 매장</h2>
+                <div class="cn-title">4.10 VMD 공간 마케팅: 오프라인 플래그십 스토어 터치포인트 설계</div>
+            </div>
+            
+            <div class="row" style="display: flex !important; align-items: stretch !important; gap: 25px !important; width: 100% !important; flex: 1 !important; margin-top: 5px !important;">
+                
+                <div class="col col-65" style="flex: 0 0 65% !important; max-width: 65% !important; height: 450px !important;">
+                    <div style="width: 100% !important; height: 100% !important; border: 1px solid var(--border-color); border-radius: 16px; background-color: #ffffff; overflow: hidden; box-shadow: 0 10px 30px rgba(232,180,184,0.1); display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; box-sizing: border-box !important;">
+                        <img src="21_1.png" alt="Offline Store Spatial Design" style="width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important;">
+                    </div>
+                </div>
+                
+                <div class="col col-35" style="flex: 0 0 35% !important; max-width: 35% !important; height: 450px !important; display: flex !important; flex-direction: column !important; gap: 10px !important; justify-content: space-between !important;">
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 12px 16px !important; border-left: 4px solid var(--brand-pink) !important; background: #ffffff !important; flex: 1 !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                        <b class="kr-text" style="font-size: 13px !important; font-weight: 700 !important; margin: 0 !important;"><i class="fa-solid fa-archway" style="color: var(--brand-pink); margin-right: 6px;"></i>입구 의식</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; line-height: 1.4 !important; color: var(--text-main) !important; margin-bottom: 0 !important;">대형 파사드 패브릭 리본 아치 구조물 배치를 통한 고유 생태계 진입의 극대화된 개봉 의식성 부여</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 12px 16px !important; border-left: 4px solid var(--brand-pink) !important; background: #ffffff !important; flex: 1 !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                        <b class="kr-text" style="font-size: 13px !important; font-weight: 700 !important; margin: 0 !important;"><i class="fa-solid fa-camera-retro" style="color: var(--brand-pink); margin-right: 6px;"></i>포토 스팟</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; line-height: 1.4 !important; color: var(--text-main) !important; margin-bottom: 0 !important;">브랜드 정체성이 투영된 버티컬 리듬 스트라이프 패턴월 구성 및 고확산 부드러운 간접 조명 모듈 배치</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 12px 16px !important; border-left: 4px solid var(--brand-pink) !important; background: #ffffff !important; flex: 1 !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                        <b class="kr-text" style="font-size: 13px !important; font-weight: 700 !important; margin: 0 !important;"><i class="fa-solid fa-mirror" style="color: var(--brand-pink); margin-right: 6px;"></i>체험 공간</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; line-height: 1.4 !important; color: var(--text-main) !important; margin-bottom: 0 !important;">인체공학적 대형 경면 배치, 코스메틱 매칭 인테리어 테스트 존 설계, 고전 쇼케이스 집기 가구 라인업</p>
+                    </div>
+                    
+                    <div class="data-box" style="margin: 0 !important; padding: 12px 16px !important; background: #FFF5F7 !important; border-left: 4px solid var(--brand-dark-pink) !important; flex: 1 !important; display: flex !important; flex-direction: column !important; justify-content: center !important;">
+                        <b class="kr-text" style="font-size: 12px !important; font-weight: 700 !important; color: var(--brand-dark-pink) !important; margin: 0 !important;"><i class="fa-solid fa-lightbulb" style="color: var(--brand-pink); margin-right: 6px;"></i>전략 인사이트</b>
+                        <p class="sub-desc-text" style="font-size: 11px !important; margin-top: 4px !important; line-height: 1.4 !important; color: var(--text-main) !important; margin-bottom: 0 !important;"><b>"매장 = 소셜미디어 콘텐츠 생산 공간"</b><br>(Glossier 사례 참조)</p>
+                    </div>
+                    
+                </div>
+                
+            </div>
+        </div>
+        <div class="page-num">21</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content" style="display: flex !important; flex-direction: column !important; justify-content: flex-start !important;">
+            
+            <div class="header">
+                <h2>5.1 발레코어 미학의 시각적 구현 평가</h2>
+                <div class="cn-title">5.1 디자인 딜리버리 검증: 발레코어 미학의 5대 시각 차원별 성과 분석 (제2.1절 기반)</div>
+            </div>
+            
+            <p class="kr-text" style="margin-bottom: 12px; font-size: 13px; font-weight: 600;">
+                디자인 결과물이 <b>2.1장에서 도출한 발레코어의 5대 시각적 특징</b>을 얼마나 달성했는지 자체 평가함.
+            </p>
+            
+            <table style="font-size: 12px; width: 100% !important; border-collapse: collapse !important; flex: 1 !important;">
+                <tr>
+                    <th style="width: 13%;">평가 차원</th>
+                    <th style="width: 38%;">디자인 도출 전략 및 세부 규범</th>
+                    <th style="width: 12%;">달성도</th>
+                    <th style="width: 37%;">시각적 실증 데이터</th>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">색채 Color</td>
+                    <td class="kr-text" style="text-align: left; font-size: 11px; line-height: 1.4;">밀크 핑크 메인 + 크림 화이트·로즈 레드 보조의 3단 컬러 시스템</td>
+                    <td><span class="check-good"><i class="fa-solid fa-check-circle"></i> 완전 구현</span></td>
+                    
+                    <td rowspan="5" style="padding: 0 !important; width: 37% !important; vertical-align: middle !important; background-color: transparent !important;">
+                        <div style="width: 100% !important; height: 290px !important; border: 1px solid var(--border-color); border-radius: 12px; background-color: #ffffff; overflow: hidden; box-shadow: 0 6px 20px rgba(232,180,184,0.08); display: flex !important; align-items: center !important; justify-content: center !important; margin: 0 !important; padding: 6px !important; box-sizing: border-box !important;">
+                            <img src="22_1.png" alt="Brand Identity Design Comprehensive Matrix" style="width: 100% !important; height: 100% !important; object-fit: contain !important; display: block !important;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">재질 Material</td>
+                    <td class="kr-text" style="text-align: left; font-size: 11px; line-height: 1.4;">펄 코팅 카드지 + 새틴 실크 리본 + 양각 프레스의 물성 대비</td>
+                    <td><span class="check-good"><i class="fa-solid fa-check-circle"></i> 효과적 전환</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">기호 Symbol</td>
+                    <td class="kr-text" style="text-align: left; font-size: 11px; line-height: 1.4;">리본/새틴 핵심 모티프 반복 + M&R 모노그램 + 발레 소녀 라인 일러스트</td>
+                    <td><span class="check-good"><i class="fa-solid fa-check-circle"></i> 완전 구현</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">형태 Shape</td>
+                    <td class="kr-text" style="text-align: left; font-size: 11px; line-height: 1.4;">고전 기프트박스 비율 + 리본 매듭 구조 + 장식적 프레임 레이아웃</td>
+                    <td><span class="check-good"><i class="fa-solid fa-check-circle"></i> 효과적 전환</span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 700;">분위기 Mood</td>
+                    <td class="kr-text" style="text-align: left; font-size: 11px; line-height: 1.4;">통일된 부드러운 톤 + 브랜드 세계관 시각화 + 전 접점 분위기 일관성</td>
+                    <td><span class="check-good"><i class="fa-solid fa-check-circle"></i> 완전 구현</span></td>
+                </tr>
+            </table>
+            
+            <p class="footnote" style="margin-top: 12px !important; margin-bottom: 0 !important; padding-top: 5px !important; border-top: 1px dashed var(--border-color) !important; width: 100% !important;">
+                평가 결과: 5개 차원 중 <b>3개 완전 구현 + 2개 효과적 전환</b>, 전체적으로 발레코어 미학의 핵심 특징을 체계적으로 시각화하는 데 성공함.
+            </p>
+            
+        </div>
+        <div class="page-num">22</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>5.2-5.3 Z세대 적합성 & 디자인 원칙 자기 평가</h2>
+                <div class="cn-title">5.2-5.3 정량·정성 매트릭스 평가: 타깃 소비자 요구 적합성 및 가이드라인 가치 검증</div>
+            </div>
+            <div class="row">
+                <div class="col" style="display: flex; flex-direction: column; gap: 8px;">
+                    <h3 style="font-size: 15px; color: var(--brand-dark-pink); margin: 0; border-bottom: 2px solid var(--brand-pink); padding-bottom: 6px;">5.2 Z세대 여성 4대 요구 충족도</h3>
+                    <div class="data-box" style="margin: 0; padding: 10px; border-left: 4px solid var(--brand-pink);">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-good"><i class="fa-solid fa-check-circle"></i></span> 심미적 요구</b>
+                        <p class="sub-desc-text" style="font-size: 10px; margin-top: 3px;">총체적 아우라 형성, 디자인 에셋 체계의 깊은 감성 가치 및 세련된 레이아웃 달성</p>
+                    </div>
+                    <div class="data-box" style="margin: 0; padding: 10px; border-left: 4px solid var(--brand-pink);">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-good"><i class="fa-solid fa-check-circle"></i></span> 정서적 요구</b>
+                        <p class="sub-desc-text" style="font-size: 10px; margin-top: 3px;">심리적 안정을 주는 고유 컬러웨이 배정, 구조적 개봉 메커니즘, 낭만적 스토리텔링 전개</p>
+                    </div>
+                    <div class="data-box" style="margin: 0; padding: 10px; border-left: 4px solid var(--brand-pink);">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-good"><i class="fa-solid fa-check-circle"></i></span> 사회적 요구</b>
+                        <p class="sub-desc-text" style="font-size: 10px; margin-top: 3px;">각인 효과가 높은 시각 앵커 장치 배정, 공간 터치포인트 설계, 인스타그래머블 레이아웃 구축</p>
+                    </div>
+                    <div class="data-box" style="margin: 0; padding: 10px; border-left: 4px solid var(--brand-pink);">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-good"><i class="fa-solid fa-check-circle"></i></span> 수집적 요구</b>
+                        <p class="sub-desc-text" style="font-size: 10px; margin-top: 3px;">오브제 중심 기프트 구조 설계, 소장 가치가 높은 지기구조, 독자적인 패키지 라인업 확장</p>
+                    </div>
+                </div>
+                <div class="col" style="display: flex; flex-direction: column; gap: 8px;">
+                    <h3 style="font-size: 15px; color: var(--brand-dark-pink); margin: 0; border-bottom: 2px solid var(--brand-pink); padding-bottom: 6px;">5.3 5대 디자인 원칙 구현도</h3>
+                    <div class="data-box" style="margin: 0; padding: 10px;">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-good"><i class="fa-solid fa-check-circle"></i></span> 1. 안정적 색채 앵커</b>
+                        <p class="sub-desc-text" style="font-size: 10px;">✅ Milk Pink 전 접점 관통 연계 — <b>완전 구현</b></p>
+                    </div>
+                    <div class="data-box" style="margin: 0; padding: 10px;">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-good"><i class="fa-solid fa-check-circle"></i></span> 2. 절제된 로고 + 풍부한 비주얼</b>
+                        <p class="sub-desc-text" style="font-size: 10px;">✅ 3층 브랜드 기호 구조 및 4단계 유동 보조 체계 — <b>효과적 구현</b></p>
+                    </div>
+                    <div class="data-box" style="margin: 0; padding: 10px;">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-good"><i class="fa-solid fa-check-circle"></i></span> 3. 핵심 기호 반복</b>
+                        <p class="sub-desc-text" style="font-size: 10px;">✅ 리본, 타이포 모티프 전방위 접점 커버리지 — <b>완전 구현</b></p>
+                    </div>
+                    <div class="data-box" style="margin: 0; padding: 10px;">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-good"><i class="fa-solid fa-check-circle"></i></span> 4. 의식감 패키지</b>
+                        <p class="sub-desc-text" style="font-size: 10px;">✅ 4단계 고유 개봉 행동 유도 지기구조 피니싱 — <b>완전 구현</b></p>
+                    </div>
+                    <div class="data-box" style="margin: 0; padding: 10px; background: #FFF5F7;">
+                        <b class="kr-text" style="font-size: 12px;"><span class="check-warn"><i class="fa-solid fa-triangle-exclamation"></i></span> 5. 시리즈화 세계관</b>
+                        <p class="sub-desc-text" style="font-size: 10px;">⚠️ "Everyday Ballet" 메인 시즌에 집중 전개 — <b>기본 구현 (확장 여지 존재)</b></p>
+                    </div>
+                </div>
+            </div>
+            <p class="footnote" style="margin-top: 10px;">평가 방법: Cross (2006) "디자인 원칙 기반 자기 평가" 방법론에 따라, 사전 설정 원칙과 결과물 대조</p>
+        </div>
+        <div class="page-num">23</div>
+    </div>
+
+    <div class="slide">
+        <div class="slide-content">
+            <div class="header">
+                <h2>5.4-6.1 연구 의의·한계·향후 과제</h2>
+                <div class="cn-title">5.4-6.1 최종 결어: 본 연구의 학술적·실무적 성과 및 미래 연구 과제 제언</div>
+            </div>
+            <div class="row" style="margin-top: 10px;">
+                <div class="col data-box">
+                    <h3 style="font-size: 16px;"><i class="fa-solid fa-lightbulb" style="color:#FFC107;"></i> 학술적 의의</h3>
+                    <ul style="font-family: var(--font-kr); font-size: 11px; color: var(--text-main); margin-top: 10px; padding-left: 18px; line-height: 1.6;">
+                        <li style="margin-bottom: 5px;"><b>발레코어 미학의 시각 언어 체계화</b><br><span class="sub-desc-text" style="font-size: 9px;">발레코어 미학의 5차원 시각 특징 분석 이론 틀 정립</span></li>
+                        <li style="margin-bottom: 5px;"><b>Z세대 소비 심리와 브랜드 디자인 연결</b><br><span class="sub-desc-text" style="font-size: 9px;">Z세대 정서 소비 요구 구조와 브랜드 자산의 결합 프레임 구축</span></li>
+                        <li><b>발레코어 → 브랜드 디자인 방법론 구축</b><br><span class="sub-desc-text" style="font-size: 9px;">5대 시각 원칙 및 하이브리드 포지셔닝 경로 제시</span></li>
+                    </ul>
+                </div>
+                <div class="col data-box">
+                    <h3 style="font-size: 16px;"><i class="fa-solid fa-rocket" style="color:var(--brand-pink);"></i> 실무적 의의</h3>
+                    <ul style="font-family: var(--font-kr); font-size: 11px; color: var(--text-main); margin-top: 10px; padding-left: 18px; line-height: 1.6;">
+                        <li style="margin-bottom: 5px;"><b>Milk & Ribbon 완전한 실무 사례</b><br><span class="sub-desc-text" style="font-size: 9px;">콘셉트 빌딩부터 시제품 제작, 확장 어플리케이션까지의 완성형 에셋 도출</span></li>
+                        <li style="margin-bottom: 5px;"><b>발레코어 브랜드화 가능성 검증</b><br><span class="sub-desc-text" style="font-size: 9px;">단기 트렌드를 영속적인 라이프스타일 디자인 에코시스템으로의 승화 가능성 증명</span></li>
+                        <li><b>한·중 시장 공백 응답</b><br><span class="sub-desc-text" style="font-size: 9px;">양국 마켓 내 비어있는 고유 미들 마켓 세그먼트 공략안 수립</span></li>
+                    </ul>
+                </div>
+                <div class="col data-box" style="background: #FFFAEC;">
+                    <h3 style="font-size: 16px;"><i class="fa-solid fa-triangle-exclamation" style="color:#FF9800;"></i> 연구의 한계점 및 향후 과제</h3>
+                    <ul style="font-family: var(--font-kr); font-size: 11px; color: var(--text-main); margin-top: 10px; padding-left: 18px; line-height: 1.6;">
+                        <li style="margin-bottom: 5px;"><b>소비자 실증 미실시 한계</b><br><span class="sub-desc-text" style="font-size: 9px;">→ 향후 과제: 소규모 표적 집단 심층 인터뷰 인터랙션 검증</span></li>
+                        <li style="margin-bottom: 5px;"><b>시리즈 깊이 제한 한계</b><br><span class="sub-desc-text" style="font-size: 9px;">→ 향후 과제: 크로스 카테고리 멀티 에디션 라인업 추가 기획 및 전개</span></li>
+                        <li><b>지속 가능성 가치 확보 과제</b><br><span class="sub-desc-text" style="font-size: 9px;">→ 향후 과제: 친환경 패키지 지기구조 및 모바일 스마트 브랜딩 인터페이스 고찰</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="data-box" style="margin-top: 12px; padding: 12px; background: linear-gradient(135deg, #FFF5F7 0%, #FFE8EB 100%); border-left: 5px solid var(--brand-dark-pink);">
+                <b class="kr-text" style="font-size: 13px; color: var(--brand-dark-pink);"><i class="fa-solid fa-quote-left"></i> 핵심 결론 (Conclusion)</b>
+                <p class="kr-text" style="font-size: 12px; margin-top: 5px;">발레코어 미학은 단순한 시각 트렌드를 넘어, <b>체계적인 시각 언어와 브랜드 방법론</b>을 통해 Z세대 여성 타깃 브랜드 디자인에 효과적으로 활용 가능함을 본 연구는 검증함.</p>
+                <p class="sub-desc-text" style="font-size: 11px; margin-top: 3px;">본 논문은 트렌드 요소를 지속 가능한 디자인 프레임워크로 승화시켜 타깃 소비층에 부합하는 가치 체계를 증명함에 목적을 둠.</p>
+            </div>
+        </div>
+        <div class="page-num">24</div>
+    </div>
+
+    <div class="slide">
+        <div class="watermark">Thank You</div>
+        <div class="slide-content center-all">
+            <i class="fa-solid fa-ribbon" style="font-size: 70px; color: var(--brand-pink); margin-bottom: 20px;"></i>
+            <h1 style="font-family: var(--font-kr); font-size: 70px; color: var(--brand-pink); letter-spacing: 5px;">감사합니다</h1>
+            <p class="sub-desc-text" style="font-size: 22px; margin-top: 15px; letter-spacing: 2px;">심사위원 교수님들의 노고와 지도에 깊이 감사드립니다.</p>
+            <p style="font-family: var(--font-en); font-style: italic; font-size: 22px; color: var(--brand-dark-pink); margin-top: 25px;">"Wearable Romanticism for Everyday"</p>
+            <div style="margin-top: 50px; font-family: var(--font-en); font-size: 16px; color: var(--text-sub);">
+                Milk & Ribbon | Design by 장한월<br>
+                <span style="font-size: 13px;">한양대학교 대학원 시각디자인전공 · 2026.05.22</span>
+            </div>
+        </div>
+        <div class="page-num">25</div>
+    </div>
+
+</body>
+</html>
+<style>
+/* ========================================
+   PRINT SETTINGS FOR PDF EXPORT
+   放在整个 <style> 标签的最后面
+======================================== */
+@media print {
+    /* 强行规定打印纸张尺寸与你的 Slide 视口完全一致 */
+    @page {
+        size: 1280px 720px; /* 如果 P14 页面放大了，可以设为 auto */
+        margin: 0 !important; /* 彻底消灭浏览器的默认系统白边 */
+    }
+    body {
+        background-color: transparent !important;
+        gap: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important; /* 强制保留背景颜色和图片 */
+        print-color-adjust: exact !important;
+    }
+    .slide {
+        box-shadow: none !important; /* 去掉阴影防止打印边缘发虚 */
+        margin: 0 !important;
+        padding: 50px 70px !important;
+        page-break-after: always !important; /* 确保一页 HTML 刚好对应一页 PDF */
+        page-break-inside: avoid !important;
+    }
+}
+/* ==========================================================================
+   🚨 MOBILE RESPONSIVE RECOVERY (移动端全屏无缝平铺补丁)
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+    body {
+        background-color: var(--bg-color) !important; /* 让手机端背景色与幻灯片无缝融为一体 */
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important; /* 解除桌面端弹性盒子的居中束缚，防止手机端溢出 */
+        overflow-x: hidden !important; /* 强制斩断一切由于硬编码产生的横向左右晃动滚动条 */
+    }
+    
+    .slide {
+        margin: 0 auto 20px auto !important; /* 让每一页 PPT 在手机上像卡片一样端正居中，纵向平行排列 */
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important; /* 减轻投影重力，保持手机端流畅滑动 */
+        position: relative !important;
+        transform-origin: top left !important;
+    }
+}
+</style>
